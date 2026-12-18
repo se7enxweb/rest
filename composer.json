@@ -1,10 +1,11 @@
 {
-    "name": "ibexa/rest",
+    "name": "se7enxweb/rest",
     "description": "Ibexa REST bundle",
     "type": "ibexa-bundle",
     "license": "(GPL-2.0-only or proprietary)",
     "replace": {
-        "ezsystems/ezplatform-rest": "*"
+        "ezsystems/ezplatform-rest": "*",
+        "ibexa/rest": "*"
     },
     "autoload": {
         "psr-4": {
@@ -22,7 +23,7 @@
         }
     },
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-libxml": "*",
