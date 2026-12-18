@@ -15,6 +15,7 @@ env:
 
 jobs:
     functional-tests-rest:
+        if: github.repository_owner == 'ibexa'
         runs-on: ubuntu-26.04
         timeout-minutes: 15
 
