@@ -1,9 +1,10 @@
 {
-    "name": "ibexa/rest",
-    "description": "Ibexa REST bundle",
+    "name": "se7enxweb/rest",
+    "description": "Exponential Platform REST bundle (fork of ibexa/rest on api-platform/core releases without known security advisories)",
     "type": "ibexa-bundle",
     "license": "(GPL-2.0-only or proprietary)",
     "replace": {
+        "ibexa/rest": "*",
         "ezsystems/ezplatform-rest": "*"
     },
     "autoload": {
@@ -28,7 +29,7 @@
         "ext-libxml": "*",
         "ext-simplexml": "*",
         "ext-xmlwriter": "*",
-        "api-platform/core": "~4.1.18",
+        "api-platform/core": "~4.3.23 || ^4.4.11",
         "ibexa/core": "~5.0.x-dev",
         "ibexa/templated-uri-bundle": "^4.0",
         "lexik/jwt-authentication-bundle": "^2.8",
