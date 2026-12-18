@@ -9,8 +9,8 @@ namespace Ibexa\Rest\Server\Controller\Role;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
-use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Values\User\Policy;
 use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Symfony\Component\HttpFoundation\Request;
