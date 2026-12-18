@@ -10,7 +10,8 @@ namespace Ibexa\Rest\Server\Controller\Role;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
-use Ibexa\Contracts\Rest\Exceptions;
+use ArrayObject;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Server\Values\RestUserGroupRoleAssignment;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,21 +20,13 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/user/groups/{path}/roles/{roleId}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_role_assignment_for_user_group',
         summary: 'Load User Group Role Assignment',
         description: 'Returns a Role assignment of the given User Group.',
         tags: [
             'User Group',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Role assignment list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'path',
                 in: 'path',
@@ -52,26 +45,24 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns a Role assignment of the given User Group.',
-                'content' => [
-                    'application/vnd.ibexa.api.RoleAssignment+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/RoleAssignment',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/users/user_id/roles/role_id/GET/RoleAssignment.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns a Role assignment of the given User Group.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.RoleAssignment+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/RoleAssignmentWrapper',
                         ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/users/user_id/roles/role_id/GET/RoleAssignment.json.example',
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/groups/path/roles/role_id/GET/RoleAssignment.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user has no permission to read Roles.',
-            ],
+                    'application/vnd.ibexa.api.RoleAssignment+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/RoleAssignment',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/groups/path/roles/role_id/GET/RoleAssignment.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user has no permission to read Roles.'),
         ],
     ),
 )]
@@ -80,10 +71,13 @@ class RoleAssignmentForUserGroupLoadByIdController extends RoleBaseController
     /**
      * Returns a role assignment to the given user group.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
-    public function loadRoleAssignmentForUserGroup(string $groupPath, int $roleId, Request $request): RestUserGroupRoleAssignment
-    {
+    public function loadRoleAssignmentForUserGroup(
+        string $groupPath,
+        int $roleId,
+        Request $request
+    ): RestUserGroupRoleAssignment {
         $groupLocationParts = explode('/', $groupPath);
         $groupLocation = $this->locationService->loadLocation((int)array_pop($groupLocationParts));
         $userGroup = $this->userService->loadUserGroup($groupLocation->contentId);
@@ -95,6 +89,6 @@ class RoleAssignmentForUserGroupLoadByIdController extends RoleBaseController
             }
         }
 
-        throw new Exceptions\NotFoundException("Role assignment not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Role assignment not found: '{$request->getPathInfo()}'.");
     }
 }

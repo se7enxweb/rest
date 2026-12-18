@@ -9,6 +9,7 @@ namespace Ibexa\Rest\Server\Controller\Content;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 #[Get(
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_content_in_version',
         summary: 'Load version',
         description: 'Loads a specific version of a content item. This method returns Fields and relations.',
         tags: [
@@ -30,17 +32,8 @@ use Symfony\Component\HttpFoundation\Response;
             new Model\Parameter(
                 name: 'If-None-Match',
                 in: 'header',
-                required: true,
+                required: false,
                 description: 'Only return the version if the given ETag is the not current one, otherwise a 304 is returned.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the version list is returned in XML or JSON format.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -63,31 +56,26 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.Version+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Version',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/GET/Version.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the version list is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Version+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/VersionWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/GET/Version.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_NOT_MODIFIED => [
-                'description' => 'Error - the ETag does not match the current one.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to read this content item.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the ID or version is not found.',
-            ],
+                    'application/vnd.ibexa.api.Version+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Version',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/GET/Version.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_NOT_MODIFIED => new Model\Response(description: 'Not Modified - the ETag matches the current one.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to read this content item.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the ID or version is not found.'),
         ],
     ),
 )]
@@ -95,8 +83,7 @@ class ContentInVersionLoadController extends RestController
 {
     public function __construct(
         private readonly ContentService\RelationListFacadeInterface $relationListFacade
-    ) {
-    }
+    ) {}
 
     /**
      * Loads a specific version of a given content object.
@@ -105,7 +92,7 @@ class ContentInVersionLoadController extends RestController
         int $contentId,
         int $versionNumber,
         Request $request
-    ): Version|Values\CachedValue {
+    ): Version | Values\CachedValue {
         $languages = Language::ALL;
         if ($request->query->has('languages')) {
             $languages = explode(',', $request->query->getString('languages'));

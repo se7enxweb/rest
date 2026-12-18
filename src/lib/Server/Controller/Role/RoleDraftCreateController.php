@@ -10,7 +10,9 @@ namespace Ibexa\Rest\Server\Controller\Role;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\Exceptions\LimitationValidationException;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\ForbiddenException;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
@@ -23,6 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/user/roles/{id}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_role_draft',
         summary: 'Create Role Draft',
         description: 'Creates a new Role draft from an existing Role.',
         tags: [
@@ -30,19 +33,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the new user is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The RoleInput schema encoded in XML or JSON.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -56,30 +50,30 @@ use Symfony\Component\HttpFoundation\Response;
                 ],
             ),
         ],
+        requestBody: new Model\RequestBody(
+            description: 'No payload required',
+            content: new ArrayObject(),
+        ),
         responses: [
-            Response::HTTP_CREATED => [
-                'content' => [
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'If set, the new user is returned in XML or JSON format.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.RoleDraft+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/RoleDraftWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/POST/RoleDraft.json.example',
+                    ],
                     'application/vnd.ibexa.api.RoleDraft+xml' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/RoleDraft',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/POST/RoleDraft.xml.example',
                     ],
-                    'application/vnd.ibexa.api.RoleDraft+json' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/RoleDraftWrapper',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/draft/PATCH/Role.json.example',
-                    ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to create a Role or a Role draft',
-            ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to create a Role or a Role draft'),
         ],
-        requestBody: new Model\RequestBody(
-            content: new \ArrayObject(),
-        ),
     ),
 )]
 class RoleDraftCreateController extends RoleBaseController
@@ -87,9 +81,9 @@ class RoleDraftCreateController extends RoleBaseController
     /**
      * Creates a new RoleDraft for an existing Role.
      *
-     * @throws \Ibexa\Core\Base\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws NotFoundException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
      */
     public function createRoleDraft(int $roleId): Values\CreatedRole

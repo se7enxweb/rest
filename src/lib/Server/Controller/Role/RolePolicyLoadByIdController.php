@@ -9,14 +9,17 @@ namespace Ibexa\Rest\Server\Controller\Role;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Values\User\Policy;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 #[Get(
     uriTemplate: '/user/roles/{roleId}/policies/{policyId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_policy',
         summary: 'Load Policy',
         description: 'Loads a Policy for the given module and function.',
         tags: [
@@ -24,18 +27,9 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Policy is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
                 name: 'If-None-Match',
                 in: 'header',
-                required: true,
+                required: false,
                 description: 'ETag',
                 schema: [
                     'type' => 'string',
@@ -51,40 +45,40 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.Policy+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Policy',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/policies/id/PATCH/Policy.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the Policy is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Policy+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/PolicyWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/policies/id/GET/Policy.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user has no permission to read Roles.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the Role or Policy does not exist.',
-            ],
+                    'application/vnd.ibexa.api.Policy+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Policy',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/policies/id/GET/Policy.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user has no permission to read Roles.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the Role or Policy does not exist.'),
         ],
     ),
 )]
 class RolePolicyLoadByIdController extends RoleBaseController
 {
     /**
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws NotFoundException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws UnauthorizedException
      */
-    public function loadPolicy(int $roleId, int $policyId, Request $request): Policy
-    {
+    public function loadPolicy(
+        int $roleId,
+        int $policyId,
+        Request $request
+    ): Policy {
         $loadedRole = $this->roleService->loadRole($roleId);
         foreach ($loadedRole->getPolicies() as $policy) {
             if ($policy->id == $policyId) {
@@ -92,6 +86,6 @@ class RolePolicyLoadByIdController extends RoleBaseController
             }
         }
 
-        throw new Exceptions\NotFoundException("Policy not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Policy not found: '{$request->getPathInfo()}'.");
     }
 }

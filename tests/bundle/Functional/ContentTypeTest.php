@@ -8,6 +8,7 @@
 namespace Ibexa\Tests\Bundle\Rest\Functional;
 
 use Ibexa\Tests\Bundle\Rest\Functional\TestCase as RESTFunctionalTestCase;
+use Psr\Http\Client\ClientException;
 
 class ContentTypeTest extends RESTFunctionalTestCase
 {
@@ -72,7 +73,7 @@ XML;
     /**
      * @depends testCreateContentTypeGroup
      *
-     * @returns string The created content type href
+     * @return string The created content type href
      * Covers POST /content/typegroups/<contentTypeGroupId>/types?publish=true
      *
      * @todo write test with full workflow (draft, edit, publish)
@@ -433,7 +434,7 @@ XML;
      * @depends testAddContentTypeDraftFieldDefinition
      * Covers GET /content/types/<contentTypeId>/fieldDefinitions/<fieldDefinitionId>
      *
-     * @throws \Psr\Http\Client\ClientException
+     * @throws ClientException
      */
     public function testLoadContentTypeFieldDefinition(string $fieldDefinitionHref): void
     {
@@ -449,7 +450,7 @@ XML;
      *
      * @depends testCreateContentType
      *
-     * @throws \Psr\Http\Client\ClientException
+     * @throws ClientException
      */
     public function testLoadContentTypeFieldDefinitionByIdentifier(string $contentTypeHref): void
     {
@@ -637,5 +638,35 @@ XML;
 
         self::assertArrayHasKey('ContentTypeList', $responseData);
         self::assertSame('folder', $responseData['ContentTypeList']['ContentType'][0]['identifier']);
+    }
+
+    public function testCreateViewWithContentTypeGroupName(): void
+    {
+        $body = <<< XML
+<?xml version="1.0" encoding="UTF-8"?>
+<ViewInput>
+  <identifier>ContentTypeView</identifier>
+  <ContentTypeQuery>
+    <Query>
+         <ContentTypeGroupNameCriterion>media</ContentTypeGroupNameCriterion>
+    </Query>
+    <limit>10</limit>
+    <offset>0</offset>
+  </ContentTypeQuery>
+</ViewInput>
+XML;
+        $request = $this->createHttpRequest(
+            'POST',
+            '/api/ibexa/v2/content/types/view',
+            'ContentTypeViewInput+xml',
+            'ContentTypeView+json',
+            $body
+        );
+
+        $response = $this->sendHttpRequest($request);
+        $responseData = json_decode($response->getBody(), true);
+
+        self::assertArrayHasKey('ContentTypeList', $responseData);
+        self::assertSame('image', $responseData['ContentTypeList']['ContentType'][0]['identifier']);
     }
 }

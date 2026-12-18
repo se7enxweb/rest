@@ -26,7 +26,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ResponseListenerTest extends EventListenerTest
 {
-    protected AcceptHeaderVisitorDispatcher&MockObject $visitorDispatcherMock;
+    protected AcceptHeaderVisitorDispatcher & MockObject $visitorDispatcherMock;
 
     protected stdClass $eventValue;
 
@@ -36,7 +36,7 @@ final class ResponseListenerTest extends EventListenerTest
 
     protected EventDispatcherInterface $event;
 
-    protected KernelInterface&MockObject $kernelMock;
+    protected KernelInterface & MockObject $kernelMock;
 
     public function setUp(): void
     {
@@ -72,8 +72,10 @@ final class ResponseListenerTest extends EventListenerTest
         );
     }
 
-    protected function onKernelViewIsNotRestRequest(string $method, RequestEvent $event): void
-    {
+    protected function onKernelViewIsNotRestRequest(
+        string $method,
+        RequestEvent $event
+    ): void {
         $this->getVisitorDispatcherMock()
             ->expects(self::never())
             ->method('dispatch');
@@ -88,6 +90,40 @@ final class ResponseListenerTest extends EventListenerTest
             $this->getExceptionEvent(),
             $this->exceptionEventValue
         );
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function getDataForTestOnKernelExceptionViewForRestFormat(): iterable
+    {
+        yield 'json' => ['json'];
+        yield 'xml' => ['xml'];
+    }
+
+    /**
+     * @dataProvider getDataForTestOnKernelExceptionViewForRestFormat
+     */
+    public function testOnKernelExceptionViewForRestFormat(string $preferredFormat): void
+    {
+        $this->onKernelView(
+            'onKernelExceptionView',
+            $this->getExceptionEvent($this->getRequestMockPreferringFormat($preferredFormat)),
+            $this->exceptionEventValue
+        );
+    }
+
+    public function testOnKernelExceptionViewForHtmlFormat(): void
+    {
+        $visitorDispatcherMock = $this->getVisitorDispatcherMock();
+        $visitorDispatcherMock
+            ->expects(self::never())
+            ->method('dispatch');
+
+        $event = $this->getExceptionEvent($this->getRequestMockPreferringFormat('html'));
+        (new ResponseListener($visitorDispatcherMock))->onKernelExceptionView($event);
+
+        self::assertNull($event->getResponse());
     }
 
     public function testOnControllerResultView(): void
@@ -122,7 +158,7 @@ final class ResponseListenerTest extends EventListenerTest
         self::assertEquals($this->response, $event->getResponse());
     }
 
-    private function getVisitorDispatcherMock(): AcceptHeaderVisitorDispatcher&MockObject
+    private function getVisitorDispatcherMock(): AcceptHeaderVisitorDispatcher & MockObject
     {
         if (!isset($this->visitorDispatcherMock)) {
             $this->visitorDispatcherMock = $this->createMock(AcceptHeaderVisitorDispatcher::class);
@@ -148,25 +184,36 @@ final class ResponseListenerTest extends EventListenerTest
         );
     }
 
-    protected function getKernelMock(): KernelInterface&MockObject
+    protected function getKernelMock(): KernelInterface & MockObject
     {
         return $this->createMock(KernelInterface::class);
     }
 
-    private function getExceptionEvent(): ExceptionEvent
+    private function getExceptionEvent(?Request $request = null): ExceptionEvent
     {
         return new ExceptionEvent(
             $this->getKernelMock(),
-            $this->getRequestMock(),
+            $request ?? $this->getRequestMock(),
             HttpKernelInterface::MAIN_REQUEST,
             $this->exceptionEventValue
         );
     }
 
-    private function getRequestMock(): Request&MockObject
+    private function getRequestMock(): Request & MockObject
     {
         $request = $this->createMock(Request::class);
         $request->attributes = $this->getRequestAttributesMock();
+
+        return $request;
+    }
+
+    private function getRequestMockPreferringFormat(string $preferredFormat): Request & MockObject
+    {
+        $request = $this->getRequestMock();
+        $request
+            ->method('getPreferredFormat')
+            ->with(null)
+            ->willReturn($preferredFormat);
 
         return $request;
     }

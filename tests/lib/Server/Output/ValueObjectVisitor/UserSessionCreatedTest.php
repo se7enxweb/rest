@@ -26,13 +26,27 @@ class UserSessionCreatedTest extends UserSessionTest
             true
         );
 
-        $this->getVisitorMock()->expects(self::any())
+        $calls = [];
+        $this->getVisitorMock()->expects(self::once())
             ->method('setStatus')
-            ->with(self::equalTo(201));
+            ->with(self::equalTo(201))
+            ->willReturnCallback(static function () use (&$calls): void {
+                $calls[] = 'setStatus';
+            });
 
-        $this->getVisitorMock()->expects(self::at(1))
+        $this->getVisitorMock()->expects(self::once())
             ->method('setHeader')
-            ->with(self::equalTo('Content-Type'), self::equalTo('application/vnd.ibexa.api.Session+xml'));
+            ->with('Content-Type', 'application/vnd.ibexa.api.Session+xml')
+            ->willReturnCallback(static function () use (&$calls): void {
+                $calls[] = 'setHeader Content-Type';
+            });
+
+        $this->getVisitorMock()->expects(self::once())
+            ->method('suppressHeader')
+            ->with('Accept-Patch')
+            ->willReturnCallback(static function () use (&$calls): void {
+                $calls[] = 'suppressHeader Accept-Patch';
+            });
 
         $this->addRouteExpectation(
             'ibexa.rest.delete_session',
@@ -56,6 +70,7 @@ class UserSessionCreatedTest extends UserSessionTest
 
         $result = $generator->endDocument(null);
 
+        self::assertSame(['setStatus', 'setHeader Content-Type', 'suppressHeader Accept-Patch'], $calls);
         self::assertNotEmpty($result);
 
         return $result;

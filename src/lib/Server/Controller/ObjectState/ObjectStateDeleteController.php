@@ -18,12 +18,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/objectstategroups/{objectStateGroupId}/objectstates/{objectStateId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_object_state',
         summary: 'Delete Object state',
         description: 'Deletes provided Object state.',
         tags: [
             'Object State Groups',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'objectStateGroupId',
                 in: 'path',
@@ -42,15 +52,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - Object state deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to delete an Object state.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The Object state does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - Object state deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to delete an Object state.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The Object state does not exist.'),
         ],
     ),
 )]
@@ -60,8 +64,10 @@ class ObjectStateDeleteController extends RestController
 
     protected ContentService $contentService;
 
-    public function __construct(ObjectStateService $objectStateService, ContentService $contentService)
-    {
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
         $this->objectStateService = $objectStateService;
         $this->contentService = $contentService;
     }

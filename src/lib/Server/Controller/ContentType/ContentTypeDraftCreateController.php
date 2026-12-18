@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
@@ -26,6 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types/{contentTypeId}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_content_type_draft',
         summary: 'Create Draft',
         description: 'Creates a draft and updates it with the given data.',
         tags: [
@@ -33,19 +35,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the new content type draft is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The content type Update schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -60,48 +53,43 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.ContentTypeUpdate+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/ContentTypeUpdate',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/POST/ContentTypeUpdate.xml.example',
-                ],
+            description: 'The content type Update schema encoded in XML or JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.ContentTypeUpdate+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/ContentTypeUpdateWrapper',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/POST/ContentTypeUpdate.json.example',
                 ],
+                'application/vnd.ibexa.api.ContentTypeUpdate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ContentTypeUpdate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/POST/ContentTypeUpdate.xml.example',
+                ],
             ]),
         ),
         responses: [
-            Response::HTTP_CREATED => [
-                'description' => 'Draft created.',
-                'content' => [
-                    'application/vnd.ibexa.api.ContentTypeInfo+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeInfo',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/PATCH/ContentTypeInfo.xml.example',
-                    ],
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'Draft created.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ContentTypeInfo+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeInfoWrapper',
                         ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/PATCH/ContentTypeInfo.json.example',
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/POST/ContentTypeInfo.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to create the draft.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - A content type with the given new identifier already exists. A draft already exists.',
-            ],
+                    'application/vnd.ibexa.api.ContentTypeInfo+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeInfo',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/POST/ContentTypeInfo.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to create the draft.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A content type with the given new identifier already exists. A draft already exists.'),
         ],
     ),
 )]
@@ -117,10 +105,12 @@ class ContentTypeDraftCreateController extends RestController
     /**
      * Creates a draft and updates it with the given data.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      */
-    public function createContentTypeDraft(int $contentTypeId, Request $request): Values\CreatedContentType
-    {
+    public function createContentTypeDraft(
+        int $contentTypeId,
+        Request $request
+    ): Values\CreatedContentType {
         $contentType = $this->contentTypeService->loadContentType($contentTypeId);
 
         try {

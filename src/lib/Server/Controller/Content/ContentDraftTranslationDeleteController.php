@@ -17,12 +17,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}/translations/{languageCode}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_translation_from_draft',
         summary: 'Delete translation from version draft',
         description: 'Removes a translation from a version draft.',
         tags: [
             'Objects',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentId',
                 in: 'path',
@@ -49,24 +59,12 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - removes a translation from a version draft.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this translation.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - the version is not in draft state.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the content item or version number were not found.',
-            ],
-            Response::HTTP_NOT_ACCEPTABLE => [
-                'description' => 'Error - the given translation does not exist for the version.',
-            ],
-            Response::HTTP_CONFLICT => [
-                'description' => 'Error - the specified translation is the only one the version has or is the main translation.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - removes a translation from a version draft.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this translation.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - the version is not in draft state.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the content item or version number were not found.'),
+            Response::HTTP_NOT_ACCEPTABLE => new Model\Response(description: 'Error - the given translation does not exist for the version.'),
+            Response::HTTP_CONFLICT => new Model\Response(description: 'Error - the specified translation is the only one the version has or is the main translation.'),
         ],
     ),
 )]
@@ -75,10 +73,13 @@ class ContentDraftTranslationDeleteController extends RestController
     /**
      * Remove the given Translation from the given Version Draft.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      */
-    public function deleteTranslationFromDraft(int $contentId, ?int $versionNumber, string $languageCode): NoContent
-    {
+    public function deleteTranslationFromDraft(
+        int $contentId,
+        ?int $versionNumber,
+        string $languageCode
+    ): NoContent {
         $contentService = $this->repository->getContentService();
         $versionInfo = $contentService->loadVersionInfoById($contentId, $versionNumber);
 

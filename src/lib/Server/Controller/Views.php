@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
 use Ibexa\Contracts\Core\Repository\SearchService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
@@ -18,6 +19,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Rest\Message;
 use Ibexa\Rest\Server\Controller;
 use Ibexa\Rest\Server\Values;
+use Ibexa\Rest\Server\Values\RestViewInput;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -25,6 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/views',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.views.create',
         summary: 'Search content',
         description: 'Executes a query and returns a View including the results.
 View input reflects the criteria model of the public PHP API.
@@ -34,54 +37,45 @@ Refer to [Search Criteria Reference](/en/latest/search/criteria_reference/search
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'The view in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The view input in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.ViewInput+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/ViewInput',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/views/POST/ViewInput.xml.example',
-                ],
+            description: 'The view input in XML or JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.ViewInput+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/ViewInputWrapper',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/views/POST/ViewInput.json.example',
                 ],
+                'application/vnd.ibexa.api.ViewInput+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ViewInput',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/views/POST/ViewInput.xml.example',
+                ],
             ]),
         ),
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
+            Response::HTTP_OK => new Model\Response(
+                description: 'The view in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.View+xml; version=1.1' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/View',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/views/POST/View.xml.v11.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - the input does not match the input schema definition.',
-            ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - the input does not match the input schema definition.'),
         ],
     ),
 )]
@@ -102,7 +96,7 @@ class Views extends Controller
      */
     public function createView(Request $request): Values\RestExecutedView
     {
-        /** @var \Ibexa\Rest\Server\Values\RestViewInput $viewInput */
+        /** @var RestViewInput $viewInput */
         $viewInput = $this->inputDispatcher->parse(
             new Message(
                 ['Content-Type' => $request->headers->get('Content-Type')],

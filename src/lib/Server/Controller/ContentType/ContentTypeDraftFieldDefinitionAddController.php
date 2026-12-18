@@ -10,11 +10,12 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeFieldDefinitionValidationException;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Message;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Exceptions\BadRequestException;
@@ -28,6 +29,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types/{contentTypeId}/draft/fieldDefinitions',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.add_content_type_draft_field_definition',
         summary: 'Add content type Draft Field definition',
         description: 'Creates a new Field definition for the given content type.',
         tags: [
@@ -35,19 +37,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the new Field definition is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The Field Definition Create schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -62,47 +55,42 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
+            description: 'The Field Definition Create schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.FieldDefinitionCreate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/FieldDefinitionCreateWrapper',
+                    ],
+                ],
                 'application/vnd.ibexa.api.FieldDefinitionCreate+xml' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/FieldDefinitionCreate',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/POST/FieldDefinitionCreate.xml.example',
                 ],
-                'application/vnd.ibexa.api.FieldDefinitionCreate+json' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/FieldDefinitionCreateWrapper',
-                    ],
-                ],
             ]),
         ),
         responses: [
-            Response::HTTP_CREATED => [
-                'description' => 'Field definition created.',
-                'content' => [
-                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/FieldDefinition',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.xml.example',
-                    ],
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'Field definition created.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.FieldDefinition+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/FieldDefinitionWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition or validation on the Field definition fails.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to add a Field definition.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - A Field definition with the same identifier already exists in the given content type. The Field definition is of singular type, already existing in the given content type. The Field definition you want to add is of a type that can\'t be added to a content type that already has content instances.',
-            ],
+                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/FieldDefinition',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/POST/FieldDefinition.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition or validation on the Field definition fails.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to add a Field definition.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A Field definition with the same identifier already exists in the given content type. The Field definition is of singular type, already existing in the given content type. The Field definition you want to add is of a type that can\'t be added to a content type that already has content instances.'),
         ],
     ),
 )]
@@ -118,8 +106,8 @@ class ContentTypeDraftFieldDefinitionAddController extends RestController
     /**
      * Creates a new field definition for the given content type draft.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws ForbiddenException
+     * @throws NotFoundException
      */
     public function addContentTypeDraftFieldDefinition(
         int $contentTypeId,
@@ -159,6 +147,6 @@ class ContentTypeDraftFieldDefinitionAddController extends RestController
             }
         }
 
-        throw new Exceptions\NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
     }
 }

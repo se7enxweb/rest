@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\Section;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\SectionService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Section;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/sections',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.list_sections',
         summary: 'Get Sections',
         description: 'Returns a list of all Sections.',
         tags: [
@@ -28,18 +30,9 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Section list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
                 name: 'If-None-Match',
                 in: 'header',
-                required: true,
+                required: false,
                 description: 'ETag',
                 schema: [
                     'type' => 'string',
@@ -47,26 +40,25 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.SectionList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/SectionList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/GET/SectionList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the Section list is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.SectionList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/SectionListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/GET/SectionList.json.example',
                     ],
-                ],
-            ],
+                    'application/vnd.ibexa.api.SectionList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/SectionList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/GET/SectionList.xml.example',
+                    ],
+                ]),
+            ),
             //Response::HTTP_NOT_FOUND => [],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user has no permission to read the Section.',
-            ],
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user has no permission to read the Section.'),
         ],
     ),
 )]

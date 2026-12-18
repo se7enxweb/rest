@@ -20,20 +20,26 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/trash',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.empty_trash',
         summary: 'Empty Trash',
         description: 'Empties the Trash.',
         tags: [
             'Trash',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - Trash emptied.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to empty all items from Trash.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - Trash emptied.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to empty all items from Trash.'),
         ],
     ),
 )]
@@ -42,8 +48,7 @@ class TrashEmptyController extends RestController
     public function __construct(
         protected TrashService $trashService,
         protected LocationService $locationService
-    ) {
-    }
+    ) {}
 
     public function emptyTrash(): NoContent
     {

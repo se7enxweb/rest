@@ -18,12 +18,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/typegroups/{contentTypeGroupId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_content_type_group',
         summary: 'Delete content type group',
         description: 'Deletes the provided content type group.',
         tags: [
             'Type Groups',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentTypeGroupId',
                 in: 'path',
@@ -34,18 +44,10 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - content type group deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to delete this content type group.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - The content type group is not empty.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The content type group does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - content type group deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to delete this content type group.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - The content type group is not empty.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The content type group does not exist.'),
         ],
     ),
 )]
@@ -59,7 +61,7 @@ class ContentTypeGroupDeleteController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      */
     public function deleteContentTypeGroup(int $contentTypeGroupId): NoContent
     {

@@ -17,12 +17,22 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/user/roles/{id}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_role',
         summary: 'Delete Role',
         description: 'The given Role and all assignments to Users or User Groups are deleted.',
         tags: [
             'User Role',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'id',
                 in: 'path',
@@ -33,12 +43,8 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the User is not authorized to delete this Role.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the User is not authorized to delete this Role.'),
         ],
     ),
 )]

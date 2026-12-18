@@ -10,9 +10,9 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
-use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType as APIContentType;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Exceptions\BadRequestException;
@@ -25,53 +25,41 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.list_content_types',
         summary: 'List content types',
         description: 'Returns a list of content types.',
         tags: [
             'Type',
         ],
-        parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the list of content type info objects or content types (including Field definitions) is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-        ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns a list of content types.',
-                'content' => [
-                    'application/vnd.ibexa.api.ContentTypeInfoList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeInfoList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns a list of content types.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ContentTypeInfoList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeInfoListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.json.example',
                     ],
-                    'application/vnd.ibexa.api.ContentTypeList+xml' => [
+                    'application/vnd.ibexa.api.ContentTypeInfoList+xml' => [
                         'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeList',
+                            '$ref' => '#/components/schemas/ContentTypeInfoList',
                         ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.xml.example',
                     ],
                     'application/vnd.ibexa.api.ContentTypeList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeListWrapper',
                         ],
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user has no permission to read the content types.',
-            ],
+                    'application/vnd.ibexa.api.ContentTypeList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeList',
+                        ],
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user has no permission to read the content types.'),
         ],
     ),
 )]
@@ -87,7 +75,7 @@ class ContentTypeListController extends RestController
     /**
      * Returns a list of content types.
      */
-    public function listContentTypes(Request $request): ContentTypeInfoList|ContentTypeList
+    public function listContentTypes(Request $request): ContentTypeInfoList | ContentTypeList
     {
         if ($this->getMediaType($request) === 'application/vnd.ibexa.api.contenttypelist') {
             $return = new ContentTypeList([], $request->getPathInfo());
@@ -151,12 +139,15 @@ class ContentTypeListController extends RestController
     }
 
     /**
-     * @param iterable<ContentType> &$contentTypes
+     * @param iterable<APIContentType> &$contentTypes
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\BadRequestException
+     * @throws BadRequestException
      */
-    protected function sortContentTypeList(iterable &$contentTypes, string $orderby, string $sort = 'asc'): void
-    {
+    protected function sortContentTypeList(
+        iterable &$contentTypes,
+        string $orderby,
+        string $sort = 'asc'
+    ): void {
         $contentTypes = (array)$contentTypes;
 
         switch ($orderby) {
@@ -164,14 +155,20 @@ class ContentTypeListController extends RestController
                 if ($sort === 'asc' || $sort === '') {
                     usort(
                         $contentTypes,
-                        static function (APIContentType $contentType1, APIContentType $contentType2): int {
+                        static function (
+                            APIContentType $contentType1,
+                            APIContentType $contentType2
+                        ): int {
                             return strcasecmp($contentType1->identifier, $contentType2->identifier);
                         }
                     );
                 } elseif ($sort === 'desc') {
                     usort(
                         $contentTypes,
-                        static function (APIContentType $contentType1, APIContentType $contentType2): int {
+                        static function (
+                            APIContentType $contentType1,
+                            APIContentType $contentType2
+                        ): int {
                             return strcasecmp($contentType1->identifier, $contentType2->identifier) * -1;
                         }
                     );
@@ -183,7 +180,10 @@ class ContentTypeListController extends RestController
                 if ($sort === 'asc' || $sort === '') {
                     usort(
                         $contentTypes,
-                        static function (APIContentType $timeObj3, APIContentType $timeObj4): int {
+                        static function (
+                            APIContentType $timeObj3,
+                            APIContentType $timeObj4
+                        ): int {
                             $timeObj3 = strtotime($timeObj3->modificationDate->format('Y-m-d H:i:s'));
                             $timeObj4 = strtotime($timeObj4->modificationDate->format('Y-m-d H:i:s'));
 
@@ -193,7 +193,10 @@ class ContentTypeListController extends RestController
                 } elseif ($sort === 'desc') {
                     usort(
                         $contentTypes,
-                        static function (APIContentType $timeObj3, APIContentType $timeObj4): int {
+                        static function (
+                            APIContentType $timeObj3,
+                            APIContentType $timeObj4
+                        ): int {
                             $timeObj3 = strtotime($timeObj3->modificationDate->format('Y-m-d H:i:s'));
                             $timeObj4 = strtotime($timeObj4->modificationDate->format('Y-m-d H:i:s'));
 
@@ -210,7 +213,7 @@ class ContentTypeListController extends RestController
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType[]
+     * @return APIContentType[]
      */
     protected function getContentTypeList(): array
     {

@@ -10,7 +10,9 @@ namespace Ibexa\Rest\Server\Controller\Role;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
-use Ibexa\Contracts\Rest\Exceptions;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Values\User\UserRoleAssignment;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Server\Values\RestUserRoleAssignment;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,21 +21,13 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/user/users/{userId}/roles/{roleId}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_role_assignment_for_user',
         summary: 'Load User Role Assignment',
         description: 'Returns a Role assignment to the given User.',
         tags: [
             'User',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Role assignment list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'userId',
                 in: 'path',
@@ -52,26 +46,24 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - Role assignment to the given User Group.',
-                'content' => [
-                    'application/vnd.ibexa.api.RoleAssignment+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/RoleAssignment',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/users/user_id/roles/role_id/GET/RoleAssignment.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - Role assignment to the given User Group.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.RoleAssignment+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/RoleAssignmentWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/users/user_id/roles/role_id/GET/RoleAssignment.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user has no permission to read Roles.',
-            ],
+                    'application/vnd.ibexa.api.RoleAssignment+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/RoleAssignment',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/users/user_id/roles/role_id/GET/RoleAssignment.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user has no permission to read Roles.'),
         ],
     ),
 )]
@@ -80,21 +72,24 @@ class RoleAssignmentForUserLoadByIdController extends RoleBaseController
     /**
      * Returns a role assignment to the given user.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
-    public function loadRoleAssignmentForUser(int $userId, int $roleId, Request $request): RestUserRoleAssignment
-    {
+    public function loadRoleAssignmentForUser(
+        int $userId,
+        int $roleId,
+        Request $request
+    ): RestUserRoleAssignment {
         $user = $this->userService->loadUser($userId);
         $roleAssignments = $this->roleService->getRoleAssignmentsForUser($user);
 
         foreach ($roleAssignments as $roleAssignment) {
             if ($roleAssignment->getRole()->id == $roleId) {
-                assert($roleAssignment instanceof \Ibexa\Contracts\Core\Repository\Values\User\UserRoleAssignment);
+                assert($roleAssignment instanceof UserRoleAssignment);
 
                 return new RestUserRoleAssignment($roleAssignment, $userId);
             }
         }
 
-        throw new Exceptions\NotFoundException("Role assignment not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Role assignment not found: '{$request->getPathInfo()}'.");
     }
 }

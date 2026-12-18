@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Rest\Exceptions;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -23,6 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types/{contentTypeId}/groups',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.link_content_type_to_group',
         summary: 'Link group to content type',
         description: 'Links a content type group to the content type and returns the updated group list.',
         tags: [
@@ -30,10 +32,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the updated content type group list is returned in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -46,37 +48,42 @@ use Symfony\Component\HttpFoundation\Response;
                     'type' => 'string',
                 ],
             ),
+            new Model\Parameter(
+                name: 'group',
+                in: 'query',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+                description: 'Destination content type group URI; for example with content type group 4: `?group=/api/ibexa/v2/content/typegroups/4`',
+            ),
         ],
+        requestBody: new Model\RequestBody(
+            description: 'No payload required',
+            content: new ArrayObject(),
+        ),
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.ContentTypeGroupRefList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeGroupRefList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/groups/id/DELETE/ContentTypeGroupRefList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the updated content type group list is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ContentTypeGroupRefList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeGroupRefListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/groups/id/DELETE/ContentTypeGroupRefList.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to add a group.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - The content type is already assigned to the group.',
-            ],
+                    'application/vnd.ibexa.api.ContentTypeGroupRefList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeGroupRefList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/groups/POST/ContentTypeGroupRefList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to add a group.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - The content type is already assigned to the group.'),
         ],
-        requestBody: new Model\RequestBody(
-            content: new \ArrayObject(),
-        ),
     ),
 )]
 class ContentTypeLinkToGroupController extends RestController
@@ -91,11 +98,13 @@ class ContentTypeLinkToGroupController extends RestController
     /**
      * Links a content type group to the content type and returns the updated group list.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Rest\Server\Exceptions\BadRequestException
+     * @throws ForbiddenException
+     * @throws BadRequestException
      */
-    public function linkContentTypeToGroup(int $contentTypeId, Request $request): ContentTypeGroupRefList
-    {
+    public function linkContentTypeToGroup(
+        int $contentTypeId,
+        Request $request
+    ): ContentTypeGroupRefList {
         $contentType = $this->contentTypeService->loadContentType($contentTypeId);
 
         try {

@@ -11,6 +11,8 @@ namespace Ibexa\Rest\Server\Controller\User;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
+use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Rest\Server\Exceptions;
 use Ibexa\Rest\Server\Values;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,15 +37,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No content - the given User Group is deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this content type.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - the User Group is not empty.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No content - the given User Group is deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this content type.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - the User Group is not empty.'),
         ],
     ),
 )]
@@ -52,8 +48,8 @@ final class UserGroupDeleteController extends UserBaseController
     /**
      * Given user group is deleted.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
-     * @throws \Ibexa\Core\Base\Exceptions\UnauthorizedException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     public function deleteUserGroup(string $groupPath): Values\NoContent
     {

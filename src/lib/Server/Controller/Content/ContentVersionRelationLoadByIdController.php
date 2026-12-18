@@ -9,8 +9,9 @@ namespace Ibexa\Rest\Server\Controller\Content;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Values;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,21 +20,13 @@ use Symfony\Component\HttpFoundation\Response;
 #[Get(
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}/relations/{relationId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_version_relation',
         summary: 'Load Relation',
         description: 'Loads a Relation for the given content item.',
         tags: [
             'Objects',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Relation is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'contentId',
                 in: 'path',
@@ -60,29 +53,25 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - loads a Relation for the given content item.',
-                'content' => [
-                    'application/vnd.ibexa.api.Relation+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Relation',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/relation_id/GET/Relation.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - loads a Relation for the given content item.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Relation+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/RelationWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/Relation.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to read this content item.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the content item with the given ID or the Relation does not exist.',
-            ],
+                    'application/vnd.ibexa.api.Relation+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Relation',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/relation_id/GET/Relation.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to read this content item.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the content item with the given ID or the Relation does not exist.'),
         ],
     ),
 )]
@@ -90,20 +79,19 @@ class ContentVersionRelationLoadByIdController extends RestController
 {
     public function __construct(
         private readonly ContentService\RelationListFacadeInterface $relationListFacade
-    ) {
-    }
+    ) {}
 
     /**
      * Loads a relation for the given content object and version.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
     public function loadVersionRelation(
         int $contentId,
         int $versionNumber,
         int $relationId,
         Request $request
-    ): Values\CachedValue|Values\RestRelation {
+    ): Values\CachedValue | Values\RestRelation {
         $contentService = $this->repository->getContentService();
         $contentInfo = $contentService->loadContentInfo($contentId);
 
@@ -126,6 +114,6 @@ class ContentVersionRelationLoadByIdController extends RestController
             }
         }
 
-        throw new Exceptions\NotFoundException("Relation not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Relation not found: '{$request->getPathInfo()}'.");
     }
 }

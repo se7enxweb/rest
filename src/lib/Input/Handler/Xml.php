@@ -7,12 +7,15 @@
 
 namespace Ibexa\Rest\Input\Handler;
 
+use DOMCharacterData;
 use DOMElement;
 use DOMNode;
 use DOMNodeList;
+use DOMText;
 use Ibexa\Contracts\Rest\Exceptions;
 use Ibexa\Contracts\Rest\Input\Handler;
 use InvalidArgumentException;
+use RuntimeException;
 
 /**
  * Input format handler base class.
@@ -83,7 +86,7 @@ class Xml extends Handler
         'validatorConfiguration',
     ];
 
-    public function convert(string $string): array|string|int|bool|float|null
+    public function convert(string $string): array | string | int | bool | float | null
     {
         $oldXmlErrorHandling = libxml_use_internal_errors(true);
         libxml_clear_errors();
@@ -119,7 +122,7 @@ class Xml extends Handler
      *
      * @return array<mixed>|string|int|bool|float|null
      */
-    protected function convertDom(DOMNode $node): array|string|int|bool|float|null
+    protected function convertDom(DOMNode $node): array | string | int | bool | float | null
     {
         $isArray = false;
         $current = [];
@@ -135,13 +138,17 @@ class Xml extends Handler
         foreach ($node->childNodes as $childNode) {
             switch ($childNode->nodeType) {
                 case XML_ELEMENT_NODE:
+                    if (!$childNode instanceof DOMElement) {
+                        break;
+                    }
+
                     $tagName = $childNode->tagName;
 
                     if (in_array($tagName, $this->fieldTypeHashElements, true)) {
                         $current[$tagName] = $this->parseFieldTypeHash($childNode);
                     } elseif (!isset($current[$tagName])) {
                         if (isset($this->forceList[$parentTagName]) &&
-                             in_array($tagName, $this->forceList[$parentTagName], true)) {
+                            in_array($tagName, $this->forceList[$parentTagName], true)) {
                             $isArray = true;
                             $current[$tagName] = [
                                 $this->convertDom($childNode),
@@ -165,10 +172,18 @@ class Xml extends Handler
                     break;
 
                 case XML_TEXT_NODE:
+                    if (!$childNode instanceof DOMText) {
+                        break;
+                    }
+
                     $text .= $childNode->wholeText;
                     break;
 
                 case XML_CDATA_SECTION_NODE:
+                    if (!$childNode instanceof DOMCharacterData) {
+                        break;
+                    }
+
                     $text .= $childNode->data;
                     break;
             }
@@ -187,7 +202,7 @@ class Xml extends Handler
         return $current;
     }
 
-    protected function parseFieldTypeHash(DOMElement $domElement): array|string|int|bool|float|null
+    protected function parseFieldTypeHash(DOMElement $domElement): array | string | int | bool | float | null
     {
         $result = $this->parseFieldTypeValues($domElement->childNodes);
 
@@ -202,7 +217,7 @@ class Xml extends Handler
     /**
      * Parses a node list of <value> elements.
      */
-    protected function parseFieldTypeValues(DOMNodeList $valueNodes): array|string|int|bool|float
+    protected function parseFieldTypeValues(DOMNodeList $valueNodes): array | string | int | bool | float
     {
         $resultValues = [];
         $resultString = '';
@@ -210,8 +225,12 @@ class Xml extends Handler
         foreach ($valueNodes as $valueNode) {
             switch ($valueNode->nodeType) {
                 case XML_ELEMENT_NODE:
+                    if (!$valueNode instanceof DOMElement) {
+                        break;
+                    }
+
                     if ($valueNode->tagName !== 'value') {
-                        throw new \RuntimeException(
+                        throw new RuntimeException(
                             sprintf(
                                 'Invalid value tag: <%s>.',
                                 $valueNode->tagName
@@ -228,10 +247,18 @@ class Xml extends Handler
                     break;
 
                 case XML_TEXT_NODE:
+                    if (!$valueNode instanceof DOMText) {
+                        break;
+                    }
+
                     $resultString .= $valueNode->wholeText;
                     break;
 
                 case XML_CDATA_SECTION_NODE:
+                    if (!$valueNode instanceof DOMCharacterData) {
+                        break;
+                    }
+
                     $resultString .= $valueNode->data;
                     break;
             }
@@ -248,7 +275,7 @@ class Xml extends Handler
     /**
      * Attempts to cast the given $stringValue into a sensible scalar type.
      */
-    protected function castScalarValue(string $stringValue): string|int|bool|float
+    protected function castScalarValue(string $stringValue): string | int | bool | float
     {
         switch (true) {
             case ctype_digit($stringValue):

@@ -11,6 +11,7 @@ namespace Ibexa\Rest\Server\Controller;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Rest\Server\Controller as RestController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,34 +25,9 @@ use Symfony\Component\HttpFoundation\Response;
         tags: [
             'User Token',
         ],
-        parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the token is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The SessionInput schema encoded in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-        ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.JWTInput+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/JWTInput',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/token/jwt/POST/JWTInput.xml.example',
-                ],
+            description: 'The credentials in JWTInput JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.JWTInput+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/JWTInputWrapper',
@@ -61,25 +37,18 @@ use Symfony\Component\HttpFoundation\Response;
             ]),
         ),
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.JWT+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/JWT',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/token/jwt/POST/JWT.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns the JWT in JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.JWT+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/JWTWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/token/jwt/POST/JWT.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - Unauthorized',
-            ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - Unauthorized'),
         ],
     ),
 )]

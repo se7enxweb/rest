@@ -20,24 +20,28 @@ class UserSession extends ValueObjectVisitor
     /**
      * Visit struct returned by controllers.
      *
-     * @param \Ibexa\Rest\Server\Values\UserSession $data
+     * @param UserSessionValue $data
      */
-    public function visit(Visitor $visitor, Generator $generator, mixed $data): void
-    {
+    public function visit(
+        Visitor $visitor,
+        Generator $generator,
+        mixed $data
+    ): void {
         $status = $data->created ? 201 : 200;
         $visitor->setStatus($status);
 
         $visitor->setHeader('Content-Type', $generator->getMediaType('Session'));
-        //@todo Needs refactoring, disabling certain headers should not be done this way
-        $visitor->setHeader('Accept-Patch', false);
+        $visitor->suppressHeader('Accept-Patch');
 
         $generator->startObjectElement('Session');
         $this->visitUserSessionAttributes($generator, $data);
         $generator->endObjectElement('Session');
     }
 
-    protected function visitUserSessionAttributes(Generator $generator, UserSessionValue $data): void
-    {
+    protected function visitUserSessionAttributes(
+        Generator $generator,
+        UserSessionValue $data
+    ): void {
         $sessionHref = $this->router->generate('ibexa.rest.delete_session', ['sessionId' => $data->sessionId]);
 
         $generator->startAttribute('href', $sessionHref);

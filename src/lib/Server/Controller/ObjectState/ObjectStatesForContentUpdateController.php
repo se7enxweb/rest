@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\ObjectState;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ObjectStateService;
 use Ibexa\Rest\Message;
@@ -24,6 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/objects/{contentId}/objectstates',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.set_object_states_for_content',
         summary: 'Set Object states of content item',
         description: 'Updates Object states of a content item. An Object state in the input overrides the state of the Object state group. PATCH or POST with header X-HTTP-Method-Override PATCH.',
         tags: [
@@ -31,19 +33,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the updated Object state is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The content item Object states input schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -67,51 +60,44 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.ContentObjectStates+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/ContentObjectStates',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/PATCH/ContentObjectStates.response.xml.example',
-                ],
+            description: 'The content item Object states input schema encoded in XML or JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.ContentObjectStates+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/ContentObjectStatesWrapper',
                     ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/GET/ContentObjectStates.json.example',
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/PATCH/ContentObjectStates.request.json.example',
+                ],
+                'application/vnd.ibexa.api.ContentObjectStates+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ContentObjectStates',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/PATCH/ContentObjectStates.request.xml.example',
                 ],
             ]),
         ),
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'OK - Object state updated.',
-                'content' => [
+            Response::HTTP_NO_CONTENT => new Model\Response(
+                description: 'OK - Object state updated.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ContentObjectStates+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentObjectStatesWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/PATCH/ContentObjectStates.response.json.example',
+                    ],
                     'application/vnd.ibexa.api.ContentObjectStates+xml' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentObjectStates',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/PATCH/ContentObjectStates.response.xml.example',
                     ],
-                    'application/vnd.ibexa.api.ContentObjectStates+json' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentObjectStatesWrapper',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/objectstates/GET/ContentObjectStates.json.example',
-                    ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to set an Object state.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - The input contains multiple Object states of the same Object state group.',
-            ],
-            Response::HTTP_PRECONDITION_FAILED => [
-                'description' => 'Error - The current ETag does not match the one provided in the If-Match header.',
-            ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to set an Object state.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - The input contains multiple Object states of the same Object state group.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - The current ETag does not match the one provided in the If-Match header.'),
         ],
     ),
 )]
@@ -121,8 +107,10 @@ class ObjectStatesForContentUpdateController extends RestController
 
     protected ContentService $contentService;
 
-    public function __construct(ObjectStateService $objectStateService, ContentService $contentService)
-    {
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
         $this->objectStateService = $objectStateService;
         $this->contentService = $contentService;
     }
@@ -131,10 +119,12 @@ class ObjectStatesForContentUpdateController extends RestController
      * Updates object states of content
      * An object state in the input overrides the state of the object state group.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      */
-    public function setObjectStatesForContent(int $contentId, Request $request): ContentObjectStates
-    {
+    public function setObjectStatesForContent(
+        int $contentId,
+        Request $request
+    ): ContentObjectStates {
         $newObjectStates = $this->inputDispatcher->parse(
             new Message(
                 ['Content-Type' => $request->headers->get('Content-Type')],

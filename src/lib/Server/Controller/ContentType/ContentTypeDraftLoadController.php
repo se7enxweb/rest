@@ -9,6 +9,7 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Values\RestContentType;
@@ -17,21 +18,13 @@ use Symfony\Component\HttpFoundation\Response;
 #[Get(
     uriTemplate: '/content/types/{contentTypeId}/draft',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_content_type_draft',
         summary: 'Get content type draft',
         description: 'Returns the draft of the content type with the provided ID.',
         tags: [
             'Type',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the content type is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'contentTypeId',
                 in: 'path',
@@ -42,29 +35,25 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns the content type.',
-                'content' => [
-                    'application/vnd.ibexa.api.ContentType+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentType',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/PUBLISH/ContentType.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns the content type.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ContentType+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/GET/ContentType.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to read this content type.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The content type does not exist or does not have a draft.',
-            ],
+                    'application/vnd.ibexa.api.ContentType+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentType',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/PUBLISH/ContentType.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to read this content type.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The content type does not exist or does not have a draft.'),
         ],
     ),
 )]

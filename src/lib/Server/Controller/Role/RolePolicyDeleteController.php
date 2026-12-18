@@ -19,12 +19,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/user/roles/{roleId}/policies/{policyId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_policy',
         summary: 'Delete Policy',
         description: 'Deletes given Policy.',
         tags: [
             'User Role',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'policyId',
                 in: 'path',
@@ -35,15 +45,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - the given Policy is deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this content type.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the Role or Policy does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - the given Policy is deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this content type.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the Role or Policy does not exist.'),
         ],
     ),
 )]
@@ -52,10 +56,13 @@ class RolePolicyDeleteController extends RoleBaseController
     /**
      * Delete a policy from role.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws Exceptions\NotFoundException
      */
-    public function deletePolicy(int $roleId, int $policyId, Request $request): NoContent
-    {
+    public function deletePolicy(
+        int $roleId,
+        int $policyId,
+        Request $request
+    ): NoContent {
         try {
             // First try to treat $roleId as a role draft ID.
             $roleDraft = $this->roleService->loadRoleDraft($roleId);

@@ -9,6 +9,7 @@ namespace Ibexa\Rest\Server\Controller\Location;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Rest\Server\Values;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 #[Get(
     uriTemplate: '/content/objects/{contentId}/locations',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_locations_for_content',
         summary: 'Get Locations for content item',
         description: 'Loads all Locations for the given content item.',
         tags: [
@@ -23,18 +25,9 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Location list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
                 name: 'If-None-Match',
                 in: 'header',
-                required: true,
+                required: false,
                 description: 'ETag',
                 schema: [
                     'type' => 'string',
@@ -50,28 +43,25 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.LocationList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/LocationList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/locations/GET/LocationList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the Location list is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.LocationList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/LocationListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/locations/GET/LocationList.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to read this content item.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the content item with the given ID does not exist.',
-            ],
+                    'application/vnd.ibexa.api.LocationList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/LocationList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/locations/GET/LocationList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to read this content item.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the content item with the given ID does not exist.'),
         ],
     ),
 )]
@@ -80,8 +70,10 @@ class LocationForContentListController extends LocationBaseController
     /**
      * Loads all locations for content object.
      */
-    public function loadLocationsForContent(int $contentId, Request $request): Values\CachedValue
-    {
+    public function loadLocationsForContent(
+        int $contentId,
+        Request $request
+    ): Values\CachedValue {
         $restLocations = [];
         $contentInfo = $this->contentService->loadContentInfo($contentId);
         foreach ($this->locationService->loadLocations($contentInfo) as $location) {

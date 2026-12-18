@@ -10,9 +10,10 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Message;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Exceptions\ForbiddenException;
@@ -25,6 +26,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types/{contentTypeId}/draft/fieldDefinitions/{fieldDefinitionId}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_content_type_draft_field_definition',
         summary: 'Update content type Draft Field definition',
         description: 'Updates the attributes of a Field definition.',
         tags: [
@@ -32,19 +34,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the updated Field definition is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The Field definition update schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -67,47 +60,42 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
+            description: 'The Field definition update schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.FieldDefinitionUpdate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/FieldDefinitionUpdateWrapper',
+                    ],
+                ],
                 'application/vnd.ibexa.api.FieldDefinitionUpdate+xml' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/FieldDefinitionUpdate',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/field_definition_id/PATCH/FieldDefinitionUpdate.xml.example',
                 ],
-                'application/vnd.ibexa.api.FieldDefinitionUpdate+json' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/FieldDefinitionUpdateWrapper',
-                    ],
-                ],
             ]),
         ),
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - attributes updated.',
-                'content' => [
-                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/FieldDefinition',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - attributes updated.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.FieldDefinition+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/FieldDefinitionWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to update the Field definition.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - A Field definition with the given identifier already exists in the given content type.',
-            ],
+                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/FieldDefinition',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/field_definition_id/PATCH/FieldDefinition.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to update the Field definition.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A Field definition with the given identifier already exists in the given content type.'),
         ],
     ),
 )]
@@ -123,8 +111,8 @@ class ContentTypeDraftFieldDefinitionUpdateController extends RestController
     /**
      * Updates the attributes of a field definition.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws ForbiddenException
+     * @throws NotFoundException
      */
     public function updateContentTypeDraftFieldDefinition(
         int $contentTypeId,
@@ -151,7 +139,7 @@ class ContentTypeDraftFieldDefinitionUpdateController extends RestController
         }
 
         if ($fieldDefinition === null) {
-            throw new Exceptions\NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
+            throw new NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
         }
 
         try {
@@ -171,6 +159,6 @@ class ContentTypeDraftFieldDefinitionUpdateController extends RestController
             }
         }
 
-        throw new Exceptions\NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
     }
 }

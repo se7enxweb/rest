@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\Content;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\Content\Relation;
@@ -25,6 +26,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}/relations',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_relation',
         summary: 'Create new Relation',
         description: 'Creates a new Relation of type COMMON for the given draft.',
         tags: [
@@ -32,19 +34,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the updated version is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The RelationCreate schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -67,38 +60,40 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.RelationCreate+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/RelationCreate',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/RelationCreate.xml.example',
-                ],
+            description: 'The RelationCreate schema encoded in XML or JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.RelationCreate+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/RelationCreateWrapper',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/RelationCreate.json.example',
                 ],
+                'application/vnd.ibexa.api.RelationCreate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/RelationCreate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/RelationCreate.xml.example',
+                ],
             ]),
         ),
         responses: [
-            Response::HTTP_CREATED => [
-                'content' => [
-                    'application/vnd.ibexa.api.Relation+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Relation',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/relation_id/GET/Relation.xml.example',
-                    ],
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'If set, the updated version is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Relation+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/RelationWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/Relation.json.example',
                     ],
-                ],
-            ],
+                    'application/vnd.ibexa.api.Relation+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Relation',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/relations/POST/Relation.xml.example',
+                    ],
+                ]),
+            ),
         ],
     ),
 )]
@@ -106,17 +101,19 @@ class ContentRelationCreateController extends RestController
 {
     public function __construct(
         private readonly ContentService\RelationListFacadeInterface $relationListFacade
-    ) {
-    }
+    ) {}
 
     /**
      * Creates a new relation of type COMMON for the given draft.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException if version $versionNumber isn't a draft
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException if a relation to the same content already exists
+     * @throws ForbiddenException if version $versionNumber isn't a draft
+     * @throws ForbiddenException if a relation to the same content already exists
      */
-    public function createRelation(int $contentId, int $versionNumber, Request $request): Values\CreatedRelation
-    {
+    public function createRelation(
+        int $contentId,
+        int $versionNumber,
+        Request $request
+    ): Values\CreatedRelation {
         $contentService = $this->repository->getContentService();
 
         $destinationContentId = $this->inputDispatcher->parse(

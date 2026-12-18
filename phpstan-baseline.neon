@@ -151,60 +151,6 @@ parameters:
 			path: src/lib/Input/FieldTypeParser.php
 
 		-
-			message: '#^Access to an undefined property DOMNameSpaceNode\|DOMNode\:\:\$childNodes\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNameSpaceNode\|DOMNode\:\:\$data\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNameSpaceNode\|DOMNode\:\:\$tagName\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNameSpaceNode\|DOMNode\:\:\$wholeText\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNode\:\:\$data\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNode\:\:\$tagName\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Access to an undefined property DOMNode\:\:\$wholeText\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Call to an undefined method DOMNameSpaceNode\|DOMNode\:\:getAttribute\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Call to an undefined method DOMNameSpaceNode\|DOMNode\:\:hasAttribute\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
 			message: '#^Method Ibexa\\Rest\\Input\\Handler\\Xml\:\:parseFieldTypeHash\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -213,12 +159,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Rest\\Input\\Handler\\Xml\:\:parseFieldTypeValues\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Input/Handler/Xml.php
-
-		-
-			message: '#^Parameter \#1 \$domElement of method Ibexa\\Rest\\Input\\Handler\\Xml\:\:parseFieldTypeHash\(\) expects DOMElement, DOMNode given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/lib/Input/Handler/Xml.php
 
@@ -310,12 +250,6 @@ parameters:
 			message: '#^Parameter \#1 \$field of method Ibexa\\Contracts\\Core\\Variation\\VariationHandler\:\:getVariation\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Field, Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Field\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/lib/Server/Controller/BinaryContent.php
-
-		-
-			message: '#^Variable \$field might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
 			path: src/lib/Server/Controller/BinaryContent.php
 
 		-
@@ -805,12 +739,6 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/PublishedRole.php
 
 		-
-			message: '#^Parameter \#2 \$whatIsWrong of class Ibexa\\Core\\Base\\Exceptions\\BadStateException constructor expects string, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/lib/Server/Output/ValueObjectVisitor/RestContent.php
-
-		-
 			message: '#^Access to an undefined property Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Content\:\:\$valueObject\.$#'
 			identifier: property.notFound
 			count: 4
@@ -869,6 +797,24 @@ parameters:
 			identifier: property.notFound
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionInfo.php
+
+		-
+			message: '#^Parameter \#1 \$fields of class Symfony\\Component\\Validator\\Constraints\\Collection constructor expects array\<string, list\<Symfony\\Component\\Validator\\Constraint\>\|Symfony\\Component\\Validator\\Constraint\>\|null, array\{fields\: array\<string, Symfony\\Component\\Validator\\Constraint\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/lib/Server/Validation/Builder/Input/Parser/BaseInputParserCollectionValidatorBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$constraints of class Symfony\\Component\\Validator\\Constraints\\AtLeastOneOf constructor expects array\<Symfony\\Component\\Validator\\Constraint\>\|null, array\<string, array\<int, Symfony\\Component\\Validator\\Constraints\\All\|Symfony\\Component\\Validator\\Constraints\\Type\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/lib/Server/Validation/Builder/Input/Parser/Criterion/BaseImageCriterionValidatorBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$fields of class Symfony\\Component\\Validator\\Constraints\\Collection constructor expects array\<string, list\<Symfony\\Component\\Validator\\Constraint\>\|Symfony\\Component\\Validator\\Constraint\>\|null, array\{fields\: array\{min\: Symfony\\Component\\Validator\\Constraints\\Optional, max\: Symfony\\Component\\Validator\\Constraints\\Optional\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/lib/Server/Validation/Builder/Input/Parser/Criterion/BaseImageCriterionValidatorBuilder.php
 
 		-
 			message: '#^Property Ibexa\\Rest\\Server\\View\\AcceptHeaderVisitorDispatcher\:\:\$mapping type has no value type specified in iterable type array\.$#'
@@ -1021,12 +967,6 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testCreateContentType\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testCreateContentType\(\) has parameter \$contentTypeGroupHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1067,12 +1007,6 @@ parameters:
 			identifier: throws.notThrowable
 			count: 2
 			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testCreateLocation\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/LocationTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocationChildren\(\) has parameter \$locationHref with no type specified\.$#'
@@ -1151,12 +1085,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 2
 			path: tests/bundle/Functional/RoleTest.php
-
-		-
-			message: '#^Cannot access property \$length on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:assertXMLTag\(\) has parameter \$matcher with no value type specified in iterable type array\.$#'
@@ -1585,24 +1513,6 @@ parameters:
 			path: tests/bundle/Functional/SectionTest.php
 
 		-
-			message: '#^Cannot access property \$length on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/bundle/Functional/SessionTest.php
-
-		-
-			message: '#^Cannot access property \$nodeValue on DOMNameSpaceNode\|DOMNode\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/bundle/Functional/SessionTest.php
-
-		-
-			message: '#^Cannot call method item\(\) on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: tests/bundle/Functional/SessionTest.php
-
-		-
 			message: '#^Argument of an invalid type array\<SimpleXMLElement\>\|null supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
@@ -1693,18 +1603,6 @@ parameters:
 			path: tests/bundle/Functional/TrashTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UrlAliasTest\:\:testCreateGlobalUrlAlias\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UrlAliasTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UrlAliasTest\:\:testCreateUrlAlias\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UrlAliasTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UrlAliasTest\:\:testCreateUrlAlias\(\) has parameter \$locationHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1721,12 +1619,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 2
 			path: tests/bundle/Functional/UrlAliasTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UrlWildcardTest\:\:testCreateUrlWildcard\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UrlWildcardTest.php
 
 		-
 			message: '#^Unreachable statement \- code above always terminates\.$#'
@@ -1819,12 +1711,6 @@ parameters:
 			path: tests/lib/FieldTypeProcessor/DateProcessorTest.php
 
 		-
-			message: '#^Variable \$expectedVariations might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: tests/lib/FieldTypeProcessor/ImageProcessorTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\MediaProcessorTest\:\:testPreProcessFieldSettingsHash\(\) has parameter \$inputSettings with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1877,12 +1763,6 @@ parameters:
 			identifier: arguments.count
 			count: 1
 			path: tests/lib/Output/GeneratorTest.php
-
-		-
-			message: '#^Cannot access property \$length on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/lib/Output/ValueObjectVisitorBaseTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:addRouteExpectation\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
@@ -2011,12 +1891,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/UserGroupCreateTest.php
 
 		-
-			message: '#^Cannot access property \$length on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/lib/Server/Output/ValueObjectVisitor/BookmarkListTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\CachedValueTest\:\:visit\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -2075,18 +1949,6 @@ parameters:
 			identifier: arguments.count
 			count: 2
 			path: tests/lib/Server/Output/ValueObjectVisitor/ContentTypeListTest.php
-
-		-
-			message: '#^Cannot access property \$textContent on DOMNameSpaceNode\|DOMNode\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: tests/lib/Server/Output/ValueObjectVisitor/ExceptionTest.php
-
-		-
-			message: '#^Cannot call method item\(\) on DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: tests/lib/Server/Output/ValueObjectVisitor/ExceptionTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:assertXMLTag\(\) invoked with 4 parameters, 2\-3 required\.$#'

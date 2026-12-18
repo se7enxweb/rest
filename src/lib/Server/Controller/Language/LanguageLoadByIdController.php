@@ -11,6 +11,7 @@ namespace Ibexa\Rest\Server\Controller\Language;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language as ApiLanguage;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -20,20 +21,12 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/languages/{code}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.languages.view',
         summary: 'Get language',
         tags: [
             'Language',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the language is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'code',
                 in: 'path',
@@ -44,22 +37,23 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.Language+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Language',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/languages/code/GET/Language.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the language is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Language+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/LanguageWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/languages/code/GET/Language.json.example',
                     ],
-                ],
-            ],
+                    'application/vnd.ibexa.api.Language+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Language',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/languages/code/GET/Language.xml.example',
+                    ],
+                ]),
+            ),
         ],
     ),
 )]

@@ -15,12 +15,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/locations/{path}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_subtree',
         summary: 'Delete subtree',
         description: 'Deletes the complete subtree for the given path. Every content item which does not have any other Location is deleted. Otherwise the deleted Location is removed from the content item. The children are recursively deleted.',
         tags: [
             'Location',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'path',
                 in: 'path',
@@ -31,15 +41,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this subtree.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the Location with the given ID does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this subtree.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the Location with the given ID does not exist.'),
         ],
     ),
 )]

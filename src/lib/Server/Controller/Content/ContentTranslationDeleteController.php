@@ -16,12 +16,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/objects/{contentId}/translations/{languageCode}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_content_translation',
         summary: 'Delete translation (permanently)',
         description: 'Permanently deletes a translation from all versions of a content item.',
         tags: [
             'Objects',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentId',
                 in: 'path',
@@ -40,21 +50,11 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete content item (content/remove policy).',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the content item was not found.',
-            ],
-            Response::HTTP_NOT_ACCEPTABLE => [
-                'description' => 'Error - the given translation does not exist for the content item.',
-            ],
-            Response::HTTP_CONFLICT => [
-                'description' => 'Error - the specified translation is the only one any version has or is the main translation.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete content item (content/remove policy).'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the content item was not found.'),
+            Response::HTTP_NOT_ACCEPTABLE => new Model\Response(description: 'Error - the given translation does not exist for the content item.'),
+            Response::HTTP_CONFLICT => new Model\Response(description: 'Error - the specified translation is the only one any version has or is the main translation.'),
         ],
     ),
 )]
@@ -67,8 +67,10 @@ class ContentTranslationDeleteController extends RestController
      *
      * @throws \Exception
      */
-    public function deleteContentTranslation(int $contentId, string $languageCode): NoContent
-    {
+    public function deleteContentTranslation(
+        int $contentId,
+        string $languageCode
+    ): NoContent {
         $contentService = $this->repository->getContentService();
 
         $this->repository->beginTransaction();

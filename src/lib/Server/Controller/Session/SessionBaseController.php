@@ -28,8 +28,7 @@ class SessionBaseController extends Controller
         protected readonly SecurityTokenStorageInterface $securityTokenStorage,
         protected readonly string $csrfTokenIntention,
         protected readonly ConfigResolverInterface $configResolver,
-    ) {
-    }
+    ) {}
 
     protected function hasStoredCsrfToken(): bool
     {
@@ -92,6 +91,8 @@ class SessionBaseController extends Controller
 
         $response->setStatusCode(Response::HTTP_NOT_FOUND);
         $requestSession->clear();
+
+        $this->securityTokenStorage->setToken(null);
 
         return $response;
     }

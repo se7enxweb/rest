@@ -22,12 +22,14 @@ class ObjectStateList extends ValueObjectVisitor
      *
      * @param \Ibexa\Rest\Server\Values\ObjectStateList $data
      */
-    public function visit(Visitor $visitor, Generator $generator, mixed $data): void
-    {
+    public function visit(
+        Visitor $visitor,
+        Generator $generator,
+        mixed $data
+    ): void {
         $generator->startObjectElement('ObjectStateList');
         $visitor->setHeader('Content-Type', $generator->getMediaType('ObjectStateList'));
-        //@todo Needs refactoring, disabling certain headers should not be done this way
-        $visitor->setHeader('Accept-Patch', false);
+        $visitor->suppressHeader('Accept-Patch');
 
         $generator->startAttribute(
             'href',

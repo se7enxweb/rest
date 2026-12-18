@@ -17,12 +17,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/urlwildcards/{wildcardId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_url_wildcard',
         summary: 'Delete URL wildcard',
         description: 'Deletes the given URL wildcard.',
         tags: [
             'Url Wildcard',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'wildcardId',
                 in: 'path',
@@ -33,15 +43,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - URL wildcard deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to delete a URL wildcard.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The URL wildcard does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - URL wildcard deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to delete a URL wildcard.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The URL wildcard does not exist.'),
         ],
     ),
 )]
@@ -49,8 +53,7 @@ class URLWildcardDeleteController extends RestController
 {
     public function __construct(
         protected URLWildcardService $urlWildcardService
-    ) {
-    }
+    ) {}
 
     /**
      * The given URL wildcard is deleted.

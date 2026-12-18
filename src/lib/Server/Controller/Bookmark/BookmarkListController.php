@@ -11,7 +11,9 @@ namespace Ibexa\Rest\Server\Controller\Bookmark;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Values;
@@ -23,42 +25,31 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/bookmark',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_bookmarks',
         summary: 'List of bookmarks',
         description: 'Lists bookmarked Locations for the current user.',
         tags: [
             'Bookmark',
         ],
-        parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-        ],
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.BookmarkList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/BookmarkList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/bookmark/GET/BookmarkList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the list is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.BookmarkList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/BookmarkListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/bookmark/GET/BookmarkList.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to list bookmarks.',
-            ],
+                    'application/vnd.ibexa.api.BookmarkList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/BookmarkList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/bookmark/GET/BookmarkList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to list bookmarks.'),
         ],
     ),
 )]
@@ -71,8 +62,10 @@ class BookmarkListController extends RestController
     /**
      * Bookmark constructor.
      */
-    public function __construct(BookmarkService $bookmarkService, LocationService $locationService)
-    {
+    public function __construct(
+        BookmarkService $bookmarkService,
+        LocationService $locationService
+    ) {
         $this->bookmarkService = $bookmarkService;
         $this->locationService = $locationService;
     }
@@ -80,7 +73,7 @@ class BookmarkListController extends RestController
     /**
      * List bookmarked locations.
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public function loadBookmarks(Request $request): RestValue
     {

@@ -20,12 +20,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/types/{contentTypeId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_content_type',
         summary: 'Delete content type',
         description: 'Deletes the provided content type.',
         tags: [
             'Type',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentTypeId',
                 in: 'path',
@@ -36,18 +46,10 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - content type deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to delete this content type.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - There are object instances of this content type.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The content type does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - content type deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to delete this content type.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - There are object instances of this content type.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The content type does not exist.'),
         ],
     ),
 )]
@@ -63,7 +65,7 @@ class ContentTypeDeleteController extends RestController
     /**
      * The given content type is deleted.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
+     * @throws ForbiddenException
      */
     public function deleteContentType(int $contentTypeId): Values\NoContent
     {

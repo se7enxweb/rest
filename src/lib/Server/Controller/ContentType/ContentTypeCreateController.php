@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeFieldDefinitionValidationException;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeValidationException;
@@ -30,6 +31,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/typegroups/{contentTypeGroupId}/types',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_content_type',
         summary: 'Create content type',
         description: 'Creates a new content type draft in the given content type group.',
         tags: [
@@ -37,19 +39,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the new content type or draft is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The content type Create schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -64,47 +57,42 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
-                'application/vnd.ibexa.api.ContentTypeCreate+xml' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/ContentTypeCreate',
-                    ],
-                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/POST/ContentTypeCreate.xml.example',
-                ],
+            description: 'The content type Create schema encoded in XML or JSON format.',
+            content: new ArrayObject([
                 'application/vnd.ibexa.api.ContentTypeCreate+json' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/ContentTypeCreateWrapper',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/POST/ContentTypeCreate.json.example',
                 ],
+                'application/vnd.ibexa.api.ContentTypeCreate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ContentTypeCreate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/POST/ContentTypeCreate.xml.example',
+                ],
             ]),
         ),
         responses: [
-            Response::HTTP_CREATED => [
-                'description' => 'Content type created.',
-                'content' => [
-                    'application/vnd.ibexa.api.ContentType+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentType',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/PUBLISH/ContentType.xml.example',
-                    ],
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'Content type created.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ContentType+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeWrapper',
                         ],
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The input does not match the input schema definition. Validation on a Field definition fails. Validation of the content type fails, e.g. multiple Fields of a same singular Field Type are provided. Publish is set to true and the input is not complete e.g. no Field definitions are provided.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to create this content type.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - A content type with same identifier already exists.',
-            ],
+                    'application/vnd.ibexa.api.ContentType+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentType',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/POST/ContentType.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition. Validation on a Field definition fails. Validation of the content type fails, e.g. multiple Fields of a same singular Field Type are provided. Publish is set to true and the input is not complete e.g. no Field definitions are provided.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to create this content type.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A content type with same identifier already exists.'),
         ],
     ),
 )]
@@ -120,11 +108,13 @@ class ContentTypeCreateController extends RestController
     /**
      * Creates a new content type draft in the given content type group.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Rest\Server\Exceptions\BadRequestException
+     * @throws ForbiddenException
+     * @throws BadRequestException
      */
-    public function createContentType(int $contentTypeGroupId, Request $request): Values\CreatedContentType
-    {
+    public function createContentType(
+        int $contentTypeGroupId,
+        Request $request
+    ): Values\CreatedContentType {
         $contentTypeGroup = $this->contentTypeService->loadContentTypeGroup($contentTypeGroupId);
         $publish = ($request->query->has('publish') && $request->query->get('publish') === 'true');
 

@@ -9,6 +9,7 @@ namespace Ibexa\Rest\Server\Controller\ObjectState;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ObjectStateService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
@@ -19,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 #[Get(
     uriTemplate: '/content/objectstategroups/{objectStateGroupId}/objectstates/{objectStateId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_object_state',
         summary: 'Get Object state',
         description: 'Returns the Object state.',
         tags: [
@@ -26,18 +28,9 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Object State is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
                 name: 'If-None-Match',
                 in: 'header',
-                required: true,
+                required: false,
                 description: 'ETag',
                 schema: [
                     'type' => 'string',
@@ -61,29 +54,25 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns the Object state.',
-                'content' => [
-                    'application/vnd.ibexa.api.ObjectState+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ObjectState',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectState.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns the Object state.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.ObjectState+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ObjectStateWrapper',
                         ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectState.json.example',
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/GET/ObjectState.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user is not authorized to read this Object state.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - The Object state does not exist.',
-            ],
+                    'application/vnd.ibexa.api.ObjectState+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectState',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/GET/ObjectState.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to read this Object state.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - The Object state does not exist.'),
         ],
     ),
 )]
@@ -93,8 +82,10 @@ class ObjectStateLoadByIdController extends RestController
 
     protected ContentService $contentService;
 
-    public function __construct(ObjectStateService $objectStateService, ContentService $contentService)
-    {
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
         $this->objectStateService = $objectStateService;
         $this->contentService = $contentService;
     }
@@ -102,8 +93,10 @@ class ObjectStateLoadByIdController extends RestController
     /**
      * Loads an object state.
      */
-    public function loadObjectState(int $objectStateGroupId, int $objectStateId): RestObjectState
-    {
+    public function loadObjectState(
+        int $objectStateGroupId,
+        int $objectStateId
+    ): RestObjectState {
         return new RestObjectState(
             $this->objectStateService->loadObjectState($objectStateId, Language::ALL),
             $objectStateGroupId

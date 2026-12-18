@@ -16,12 +16,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/objects/{contentId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_content',
         summary: 'Delete Content',
         description: 'Deletes content item. If content item has multiple Locations, all of them will be deleted via delete a subtree.',
         tags: [
             'Objects',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentId',
                 in: 'path',
@@ -32,15 +42,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'The content item is deleted.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - content item was not found.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this content item.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'The content item is deleted.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - content item was not found.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this content item.'),
         ],
     ),
 )]

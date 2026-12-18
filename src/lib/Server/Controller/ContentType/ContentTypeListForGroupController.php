@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\ContentType;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -22,21 +23,13 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/typegroups/{contentTypeGroupId}/types',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.list_content_types_for_group',
         summary: 'List content types for group',
         description: 'Returns a list of content types in the provided group.',
         tags: [
             'Type Groups',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the list of content type info objects or content types (including Field definitions) is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'contentTypeGroupId',
                 in: 'path',
@@ -47,26 +40,20 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns a list on content types.',
-                'content' => [
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns a list on content types.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ContentTypeInfoList+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeInfoListWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/GET/ContentTypeInfoList.json.example',
+                    ],
                     'application/vnd.ibexa.api.ContentTypeInfoList+xml' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/ContentTypeInfoList',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/GET/ContentTypeInfoList.xml.example',
-                    ],
-                    'application/vnd.ibexa.api.ContentTypeInfoList+json' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeInfoListWrapper',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.json.example',
-                    ],
-                    'application/vnd.ibexa.api.ContentTypeList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/ContentTypeList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.xml.example',
                     ],
                     'application/vnd.ibexa.api.ContentTypeList+json' => [
                         'schema' => [
@@ -74,11 +61,15 @@ use Symfony\Component\HttpFoundation\Response;
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/GET/ContentTypeInfoList.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user has no permission to read the content types.',
-            ],
+                    'application/vnd.ibexa.api.ContentTypeList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/content_type_group_id/types/GET/ContentTypeList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user has no permission to read the content types.'),
         ],
     ),
 )]
@@ -94,8 +85,10 @@ class ContentTypeListForGroupController extends RestController
     /**
      * Returns a list of content types of the group.
      */
-    public function listContentTypesForGroup(int $contentTypeGroupId, Request $request): ContentTypeList|ContentTypeInfoList
-    {
+    public function listContentTypesForGroup(
+        int $contentTypeGroupId,
+        Request $request
+    ): ContentTypeList | ContentTypeInfoList {
         $contentTypesIterable = $this->contentTypeService->loadContentTypes(
             $this->contentTypeService->loadContentTypeGroup($contentTypeGroupId, Language::ALL),
             Language::ALL,

@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\Content;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentFieldValidationException;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentValidationException;
@@ -26,6 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_version',
         summary: 'Update version',
         description: 'A specific draft is updated. PATCH or POST with header X-HTTP-Method-Override PATCH.',
         tags: [
@@ -33,10 +35,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the updated version is returned in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -46,15 +48,6 @@ use Symfony\Component\HttpFoundation\Response;
                 in: 'header',
                 required: true,
                 description: 'Performs the patch only if the specified ETag is the current one.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The VersionUpdate schema encoded in XML or JSON format.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -77,52 +70,44 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
-            content: new \ArrayObject([
+            description: 'The VersionUpdate schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.VersionUpdate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/VersionUpdateWrapper',
+                    ],
+                ],
                 'application/vnd.ibexa.api.VersionUpdate+xml' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/VersionUpdate',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/PATCH/VersionUpdate.xml.example',
                 ],
-                'application/vnd.ibexa.api.VersionUpdate+json' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/VersionUpdateWrapper',
-                    ],
-                ],
             ]),
         ),
         responses: [
-            Response::HTTP_OK => [
-                'content' => [
-                    'application/vnd.ibexa.api.Version+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Version',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/GET/Version.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'If set, the updated version is returned in XML or JSON format.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Version+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/VersionWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/GET/Version.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - the input does not match the input schema definition.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to update this version.',
-            ],
-            Response::HTTP_FORBIDDEN => [
-                'description' => 'Error - the version is not allowed to change - i.e. version is not a DRAFT.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the content ID or version ID does not exist.',
-            ],
-            Response::HTTP_PRECONDITION_FAILED => [
-                'description' => 'Error - the current ETag does not match with the one provided in the If-Match header.',
-            ],
+                    'application/vnd.ibexa.api.Version+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Version',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objects/content_id/versions/version_no/PATCH/Version.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - the input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to update this version.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - the version is not allowed to change - i.e. version is not a DRAFT.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the content ID or version ID does not exist.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - the current ETag does not match with the one provided in the If-Match header.'),
         ],
     ),
 )]
@@ -130,17 +115,19 @@ class ContentVersionUpdateController extends RestController
 {
     public function __construct(
         private readonly ContentService\RelationListFacadeInterface $relationListFacade
-    ) {
-    }
+    ) {}
 
     /**
      * A specific draft is updated.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Rest\Server\Exceptions\BadRequestException
+     * @throws ForbiddenException
+     * @throws BadRequestException
      */
-    public function updateVersion(int $contentId, int $versionNumber, Request $request): Version
-    {
+    public function updateVersion(
+        int $contentId,
+        int $versionNumber,
+        Request $request
+    ): Version {
         $contentUpdateStruct = $this->inputDispatcher->parse(
             new Message(
                 [

@@ -17,12 +17,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/sections/{sectionId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_section',
         summary: 'Delete Section',
         description: 'The given Section is deleted.',
         tags: [
             'Section',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'sectionId',
                 in: 'path',
@@ -33,15 +43,9 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_NO_CONTENT => [
-                'description' => 'No Content - given Section is deleted.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - the user is not authorized to delete this Section.',
-            ],
-            Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the Section does not exist.',
-            ],
+            Response::HTTP_NO_CONTENT => new Model\Response(description: 'No Content - given Section is deleted.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to delete this Section.'),
+            Response::HTTP_NOT_FOUND => new Model\Response(description: 'Error - the Section does not exist.'),
         ],
     ),
 )]

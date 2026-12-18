@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\Trash;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\TrashService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
@@ -23,43 +24,31 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/trash',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.load_trash_items',
         summary: 'List Trash items',
         description: 'Returns a list of all items in the Trash.',
         tags: [
             'Trash',
         ],
-        parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the Trash item list is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-        ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns the list of items in the Trash.',
-                'content' => [
-                    'application/vnd.ibexa.api.Trash+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/Trash',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/trash/GET/Trash.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns the list of items in the Trash.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.Trash+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/TrashWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/trash/GET/Trash.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user has no permission to read the Trash.',
-            ],
+                    'application/vnd.ibexa.api.Trash+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Trash',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/trash/GET/Trash.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user has no permission to read the Trash.'),
         ],
     ),
 )]
@@ -68,8 +57,7 @@ class TrashItemListController extends RestController
     public function __construct(
         protected TrashService $trashService,
         protected LocationService $locationService
-    ) {
-    }
+    ) {}
 
     /**
      * Returns a list of all trash items.

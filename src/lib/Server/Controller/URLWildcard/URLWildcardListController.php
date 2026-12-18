@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\URLWildcard;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\URLWildcardService;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Values;
@@ -19,43 +20,31 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/urlwildcards',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.list_url_wildcards',
         summary: 'List URL wildcards',
         description: 'Returns a list of URL wildcards.',
         tags: [
             'Url Wildcard',
         ],
-        parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the URL wildcard is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-        ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns a list of URL wildcards.',
-                'content' => [
-                    'application/vnd.ibexa.api.UrlWildcardList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/UrlWildcardList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/GET/UrlWildcardList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns a list of URL wildcards.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.UrlWildcardList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/UrlWildcardListWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/GET/UrlWildcardList.json.example',
                     ],
-                ],
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The user has no permission to read URL wildcards.',
-            ],
+                    'application/vnd.ibexa.api.UrlWildcardList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/UrlWildcardList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/GET/UrlWildcardList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user has no permission to read URL wildcards.'),
         ],
     ),
 )]
@@ -63,8 +52,7 @@ class URLWildcardListController extends RestController
 {
     public function __construct(
         protected URLWildcardService $urlWildcardService
-    ) {
-    }
+    ) {}
 
     /**
      * Returns the list of URL wildcards.

@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\URLAlias;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use ArrayObject;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\URLAliasService;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -21,21 +22,13 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/locations/{path}/urlaliases',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.list_location_url_aliases',
         summary: 'List URL aliases for Location',
         description: 'Returns the list of URL aliases for a Location.',
         tags: [
             'Location',
         ],
         parameters: [
-            new Model\Parameter(
-                name: 'Accept',
-                in: 'header',
-                required: true,
-                description: 'If set, the URL alias list contains only references and is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
             new Model\Parameter(
                 name: 'path',
                 in: 'path',
@@ -46,28 +39,24 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         responses: [
-            Response::HTTP_OK => [
-                'description' => 'OK - returns the list of URL aliases.',
-                'content' => [
-                    'application/vnd.ibexa.api.UrlAliasRefList+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/UrlAliasRefList',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlaliases/GET/UrlAliasRefList.xml.example',
-                    ],
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - returns the list of URL aliases.',
+                content: new ArrayObject([
                     'application/vnd.ibexa.api.UrlAliasRefList+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/UrlAliasRefListWrapper',
                         ],
                     ],
-                ],
-            ],
-            Response::HTTP_BAD_REQUEST => [
-                'description' => 'Error - The user has no permission to read URL aliases.',
-            ],
-            Response::HTTP_UNAUTHORIZED => [
-                'description' => 'Error - The Location was not found.',
-            ],
+                    'application/vnd.ibexa.api.UrlAliasRefList+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/UrlAliasRefList',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/locations/path/urlaliases/GET/UrlAliasRefList.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The user has no permission to read URL aliases.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The Location was not found.'),
         ],
     ),
 )]
@@ -76,14 +65,15 @@ class URLAliasListLocationController extends RestController
     public function __construct(
         protected URLAliasService $urlAliasService,
         protected LocationService $locationService
-    ) {
-    }
+    ) {}
 
     /**
      * Returns the list of URL aliases for a location.
      */
-    public function listLocationURLAliases(string $locationPath, Request $request): Values\CachedValue
-    {
+    public function listLocationURLAliases(
+        string $locationPath,
+        Request $request
+    ): Values\CachedValue {
         $locationPathParts = explode('/', $locationPath);
 
         $location = $this->locationService->loadLocation(
