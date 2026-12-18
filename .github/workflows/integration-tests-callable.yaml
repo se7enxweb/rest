@@ -72,20 +72,20 @@ jobs:
                 cd "$HOME/build/project"
                 docker compose --env-file=.env exec -T --user www-data app sh -c "APP_ENV=behat php bin/console ibexa:behat:create-language 'pol-PL' 'Polish (polski)'"
 
-            - name: Configure composer inside vendor/ibexa/rest
+            - name: Configure composer inside vendor/se7enxweb/rest
               run: |
                 cd "$HOME/build/project"
                 docker compose --env-file=.env exec -T --user www-data app sh -c "
-                    cd vendor/ibexa/rest &&
+                    cd vendor/se7enxweb/rest &&
                     curl -fsSLO https://raw.githubusercontent.com/ibexa/ci-scripts/main/bin/_common/configure_composer_audit_ignores.sh &&
                     bash configure_composer_audit_ignores.sh &&
                     composer update
                 "
 
-            - name: Run tests inside vendor/ibexa/rest against configured instance
+            - name: Run tests inside vendor/se7enxweb/rest against configured instance
               run: |
                 cd "$HOME/build/project"
                 docker compose --env-file=.env exec -T --user www-data -e EZP_TEST_REST_HOST=$WEB_HOST app sh -c "
-                    cd vendor/ibexa/rest &&
+                    cd vendor/se7enxweb/rest &&
                     composer test-functional
                 "
