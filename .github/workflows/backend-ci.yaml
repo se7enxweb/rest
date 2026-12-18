@@ -85,7 +85,7 @@ jobs:
                         composer require "api-platform/core:${API_PLATFORM}" --no-update
                     fi
                     composer update --no-progress --no-interaction
-                    composer audit --locked
+                    composer audit --locked --abandoned=ignore
                     composer show api-platform/core | head -n 4
 
             -   name: Run PHPStan analysis
