@@ -19,12 +19,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/user/roles/{roleId}/policies/{policyId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_policy',
         summary: 'Delete Policy',
         description: 'Deletes given Policy.',
         tags: [
             'User Role',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'policyId',
                 in: 'path',
@@ -52,10 +62,13 @@ class RolePolicyDeleteController extends RoleBaseController
     /**
      * Delete a policy from role.
      *
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws Exceptions\NotFoundException
      */
-    public function deletePolicy(int $roleId, int $policyId, Request $request): NoContent
-    {
+    public function deletePolicy(
+        int $roleId,
+        int $policyId,
+        Request $request
+    ): NoContent {
         try {
             // First try to treat $roleId as a role draft ID.
             $roleDraft = $this->roleService->loadRoleDraft($roleId);

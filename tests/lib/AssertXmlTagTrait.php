@@ -8,6 +8,7 @@
 namespace Ibexa\Tests\Rest;
 
 use DOMDocument;
+use DOMNodeList;
 use DOMXPath;
 
 /**
@@ -24,8 +25,11 @@ trait AssertXmlTagTrait
      * @param string $actualXml
      * @param string $message
      */
-    public static function assertXMLTag($matcher, $actualXml, $message = ''): void
-    {
+    public static function assertXMLTag(
+        $matcher,
+        $actualXml,
+        $message = ''
+    ): void {
         // Provide default values.
         $matcher += ['attributes' => []];
 
@@ -50,7 +54,9 @@ trait AssertXmlTagTrait
         $document = new DOMDocument();
         $document->loadXML($actualXml);
         $xpath = new DOMXPath($document);
+        $queryResult = $xpath->query($query);
+        self::assertInstanceOf(DOMNodeList::class, $queryResult);
 
-        self::assertGreaterThanOrEqual(1, $xpath->query($query)->length, $message);
+        self::assertGreaterThanOrEqual(1, $queryResult->length, $message);
     }
 }

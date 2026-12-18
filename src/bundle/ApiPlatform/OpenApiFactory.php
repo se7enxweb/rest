@@ -11,6 +11,8 @@ namespace Ibexa\Bundle\Rest\ApiPlatform;
 use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use ApiPlatform\OpenApi\Model\Info;
 use ApiPlatform\OpenApi\Model\Operation;
+use ApiPlatform\OpenApi\Model\PathItem;
+use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response;
 use ApiPlatform\OpenApi\Model\Server;
 use ApiPlatform\OpenApi\OpenApi;
@@ -27,8 +29,7 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
         private KernelInterface $kernel,
         private EditionBadgeFactoryInterface $editionBadgeFactory,
         private string $prefix,
-    ) {
-    }
+    ) {}
 
     /**
      * @param array<string, mixed> $context
@@ -64,7 +65,7 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
     {
         $paths = $openApi->getPaths();
 
-        /** @var \ApiPlatform\OpenApi\Model\PathItem $pathItem */
+        /** @var PathItem $pathItem */
         foreach ($paths->getPaths() as $path => $pathItem) {
             $newPathItem = clone $pathItem;
 
@@ -101,6 +102,7 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
     private function processOperations(Operation $operation): Operation
     {
         $newOperation = $operation;
+        $newOperation = $this->insertIbexaRequestExample($newOperation);
         $newOperation = $this->insertIbexaResponseExample($newOperation);
 
         return $this->insertIbexaEditionBadges($newOperation);
@@ -115,6 +117,54 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
         $badges = $this->editionBadgeFactory->getBadgesForOperation($operation);
         if (!empty($badges)) {
             $operation = $operation->withExtensionProperty('x-badges', $badges);
+        }
+
+        return $operation;
+    }
+
+    private function insertIbexaRequestExample(Operation $operation): Operation
+    {
+        $requestBody = $operation->getRequestBody();
+
+        if ($requestBody === null) {
+            return $operation;
+        }
+
+        $content = $requestBody->getContent();
+
+        if ($content === null) {
+            return $operation;
+        }
+
+        /** @var ArrayObject<string, mixed> $newContent */
+        $newContent = new ArrayObject();
+        $hasChanges = false;
+
+        foreach ($content as $mediaType => $requestContent) {
+            if (!array_key_exists('x-ibexa-example-file', $requestContent)) {
+                $newContent[$mediaType] = $requestContent;
+                continue;
+            }
+
+            $exampleFilePath = $this->kernel->locateResource($requestContent['x-ibexa-example-file']);
+            $example = $this->loadExampleFromFile($exampleFilePath);
+
+            $newRequestContent = $requestContent;
+            $newRequestContent['example'] = $example;
+            unset($newRequestContent['x-ibexa-example-file']);
+
+            $newContent[$mediaType] = $newRequestContent;
+            $hasChanges = true;
+        }
+
+        if ($hasChanges === true) {
+            $newRequestBody = new RequestBody(
+                $requestBody->getDescription(),
+                $newContent,
+                $requestBody->getRequired()
+            );
+
+            return $operation->withRequestBody($newRequestBody);
         }
 
         return $operation;
@@ -140,20 +190,56 @@ final readonly class OpenApiFactory implements OpenApiFactoryInterface
                 }
 
                 $exampleFilePath = $this->kernel->locateResource($responseContent['x-ibexa-example-file']);
-                $exampleFileContent = file_get_contents($exampleFilePath);
-                $isJson = 'json' === array_slice(explode('.', pathinfo($exampleFilePath, PATHINFO_FILENAME)), -1, 1)[0];
-                $newContent[$mediaType]['example'] = $isJson ? json_decode($exampleFileContent ?: '', true, 512, JSON_THROW_ON_ERROR) : $exampleFileContent;
+                $example = $this->loadExampleFromFile($exampleFilePath);
+                $newContent[$mediaType]['example'] = $example;
                 unset($newContent[$mediaType]['x-ibexa-example-file']);
             }
 
             if ($newContent !== $response['content']) {
                 $newOperation = $newOperation->withResponse(
                     $responseCode,
-                    new Response((string)$responseCode, new ArrayObject($newContent)),
+                    new Response($response['description'] ?? (string)$responseCode, new ArrayObject($newContent)),
                 );
             }
         }
 
         return $newOperation;
+    }
+
+    /**
+     * @return array<string, mixed>|string
+     *
+     * @throws \JsonException
+     */
+    private function loadExampleFromFile(string $filePath): array | string
+    {
+        $fileContent = file_get_contents($filePath);
+
+        if ($fileContent === false) {
+            throw new \RuntimeException("Failed to read example file: {$filePath}");
+        }
+
+        return $this->isJson($filePath)
+            ? $this->parseJsonFile($fileContent, $filePath)
+            : $fileContent;
+    }
+
+    private function isJson(string $filePath): bool
+    {
+        return in_array('json', explode('.', pathinfo($filePath, PATHINFO_FILENAME)));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function parseJsonFile(
+        string $fileContent,
+        string $filePath
+    ): array {
+        try {
+            return json_decode($fileContent, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            throw new \RuntimeException("Failed to parse JSON example file: {$filePath}", 0, $e);
+        }
     }
 }

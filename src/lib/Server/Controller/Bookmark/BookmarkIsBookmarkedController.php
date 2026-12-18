@@ -8,9 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\Rest\Server\Controller\Bookmark;
 
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model;
 use Ibexa\Bundle\Rest\ApiPlatform\Head;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Rest\Exceptions;
 use Ibexa\Rest\Server\Controller as RestController;
@@ -20,6 +23,7 @@ use Symfony\Component\HttpFoundation\Response;
 #[Head(
     uriTemplate: '/bookmark/{locationId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.is_bookmarked.head',
         summary: 'Check if Location is bookmarked',
         description: 'Checks if the given Location is bookmarked by the current user.',
         tags: [
@@ -31,19 +35,51 @@ use Symfony\Component\HttpFoundation\Response;
                 in: 'path',
                 required: true,
                 schema: [
-                    'type' => 'string',
+                    'type' => 'integer',
                 ],
             ),
         ],
         responses: [
             Response::HTTP_OK => [
-                'description' => 'OK - bookmarked.',
+                'description' => 'OK - the given Location is bookmarked.',
             ],
             Response::HTTP_UNAUTHORIZED => [
                 'description' => 'Error - the user is not authorized for the given Location.',
             ],
             Response::HTTP_NOT_FOUND => [
-                'description' => 'Error - the given Location does not exist / is not bookmarked.',
+                'description' => 'Error - the given Location is not bookmarked or does not exist.',
+            ],
+        ],
+    ),
+)]
+#[Get(
+    uriTemplate: '/bookmark/{locationId}',
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.is_bookmarked.get',
+        summary: 'Check if Location is bookmarked',
+        description: 'Checks if the given Location is bookmarked by the current user.',
+        tags: [
+            'Bookmark',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'locationId',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'integer',
+                ],
+            ),
+        ],
+        responses: [
+            Response::HTTP_OK => [
+                'description' => 'OK - the given Location is bookmarked.',
+            ],
+            Response::HTTP_UNAUTHORIZED => [
+                'description' => 'Error - the user is not authorized for the given Location.',
+            ],
+            Response::HTTP_NOT_FOUND => [
+                'description' => 'Error - the given Location is not bookmarked or does not exist.',
             ],
         ],
     ),
@@ -57,8 +93,10 @@ class BookmarkIsBookmarkedController extends RestController
     /**
      * Bookmark constructor.
      */
-    public function __construct(BookmarkService $bookmarkService, LocationService $locationService)
-    {
+    public function __construct(
+        BookmarkService $bookmarkService,
+        LocationService $locationService
+    ) {
         $this->bookmarkService = $bookmarkService;
         $this->locationService = $locationService;
     }
@@ -67,8 +105,8 @@ class BookmarkIsBookmarkedController extends RestController
      * Checks if a given location is bookmarked.
      *
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     public function isBookmarked(int $locationId): Values\OK
     {

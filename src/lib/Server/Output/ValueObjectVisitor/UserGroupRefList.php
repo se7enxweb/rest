@@ -21,12 +21,14 @@ class UserGroupRefList extends ValueObjectVisitor
      *
      * @param \Ibexa\Rest\Server\Values\UserGroupRefList $data
      */
-    public function visit(Visitor $visitor, Generator $generator, mixed $data): void
-    {
+    public function visit(
+        Visitor $visitor,
+        Generator $generator,
+        mixed $data
+    ): void {
         $generator->startObjectElement('UserGroupRefList');
         $visitor->setHeader('Content-Type', $generator->getMediaType('UserGroupRefList'));
-        //@todo Needs refactoring, disabling certain headers should not be done this way
-        $visitor->setHeader('Accept-Patch', false);
+        $visitor->suppressHeader('Accept-Patch');
 
         $generator->startAttribute('href', $data->path);
         $generator->endAttribute('href');

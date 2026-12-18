@@ -13,6 +13,8 @@ use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Values;
@@ -23,12 +25,22 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/bookmark/{locationId}',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_bookmark',
         summary: 'Create bookmark',
         description: 'Add given Location to bookmarks of the current user.',
         tags: [
             'Bookmark',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'locationId',
                 in: 'path',
@@ -38,6 +50,10 @@ use Symfony\Component\HttpFoundation\Response;
                 ],
             ),
         ],
+        requestBody: new Model\RequestBody(
+            description: 'No payload required',
+            content: new \ArrayObject(),
+        ),
         responses: [
             Response::HTTP_CREATED => [
                 'description' => 'Created.',
@@ -52,9 +68,6 @@ use Symfony\Component\HttpFoundation\Response;
                 'description' => 'Error - Location is already bookmarked.',
             ],
         ],
-        requestBody: new Model\RequestBody(
-            content: new \ArrayObject(),
-        ),
     ),
 )]
 class BookmarkCreateController extends RestController
@@ -66,8 +79,10 @@ class BookmarkCreateController extends RestController
     /**
      * Bookmark constructor.
      */
-    public function __construct(BookmarkService $bookmarkService, LocationService $locationService)
-    {
+    public function __construct(
+        BookmarkService $bookmarkService,
+        LocationService $locationService
+    ) {
         $this->bookmarkService = $bookmarkService;
         $this->locationService = $locationService;
     }
@@ -75,10 +90,10 @@ class BookmarkCreateController extends RestController
     /**
      * Add given location to bookmarks.
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
-    public function createBookmark(int $locationId): RestValue|Values\Conflict
+    public function createBookmark(int $locationId): RestValue | Values\Conflict
     {
         $location = $this->locationService->loadLocation($locationId);
 

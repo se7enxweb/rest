@@ -10,6 +10,7 @@ namespace Ibexa\Rest\Server\Controller\Role;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\OpenApi\Factory\OpenApiFactory;
 use ApiPlatform\OpenApi\Model;
+use Ibexa\Contracts\Core\Repository\Values\User\PolicyDraft;
 use Ibexa\Rest\Server\Values\NoContent;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,12 +18,22 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/user/roles/{id}/policies',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.delete_policies',
         summary: 'Delete Policies',
         description: 'All Policies of the given Role are deleted.',
         tags: [
             'User Role',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'id',
                 in: 'path',
@@ -51,7 +62,7 @@ class RolePolicyDeleteAllFromRoleController extends RoleBaseController
     {
         $loadedRole = $this->roleService->loadRole($roleId);
         $roleDraft = $this->roleService->createRoleDraft($loadedRole);
-        /** @var \Ibexa\Contracts\Core\Repository\Values\User\PolicyDraft $policyDraft */
+        /** @var PolicyDraft $policyDraft */
         foreach ($roleDraft->getPolicies() as $policyDraft) {
             $this->roleService->removePolicyByRoleDraft($roleDraft, $policyDraft);
         }

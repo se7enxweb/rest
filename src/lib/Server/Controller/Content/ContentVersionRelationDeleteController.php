@@ -12,7 +12,7 @@ use ApiPlatform\OpenApi\Model;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Relation;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Exceptions\ForbiddenException;
 use Ibexa\Rest\Server\Values\NoContent;
@@ -22,12 +22,22 @@ use Symfony\Component\HttpFoundation\Response;
 #[Delete(
     uriTemplate: '/content/objects/{contentId}/versions/{versionNo}/relations/{relationId}',
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.remove_relation',
         summary: 'Delete Relation',
         description: 'Deletes a Relation of the given draft.',
         tags: [
             'Objects',
         ],
         parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
             new Model\Parameter(
                 name: 'contentId',
                 in: 'path',
@@ -73,17 +83,20 @@ class ContentVersionRelationDeleteController extends RestController
 {
     public function __construct(
         private readonly ContentService\RelationListFacadeInterface $relationListFacade
-    ) {
-    }
+    ) {}
 
     /**
      * Deletes a relation of the given draft.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws ForbiddenException
+     * @throws NotFoundException
      */
-    public function removeRelation(int $contentId, int $versionNumber, int $relationId, Request $request): NoContent
-    {
+    public function removeRelation(
+        int $contentId,
+        int $versionNumber,
+        int $relationId,
+        Request $request
+    ): NoContent {
         $contentService = $this->repository->getContentService();
         $versionInfo = $contentService->loadVersionInfo(
             $contentService->loadContentInfo($contentId),
@@ -110,6 +123,6 @@ class ContentVersionRelationDeleteController extends RestController
             }
         }
 
-        throw new Exceptions\NotFoundException("Could not find Relation '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Could not find Relation '{$request->getPathInfo()}'.");
     }
 }

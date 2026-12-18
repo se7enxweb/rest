@@ -14,7 +14,7 @@ use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeFieldDefinitionValidationException;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
-use Ibexa\Contracts\Rest\Exceptions;
+use Ibexa\Contracts\Rest\Exceptions\NotFoundException;
 use Ibexa\Rest\Message;
 use Ibexa\Rest\Server\Controller as RestController;
 use Ibexa\Rest\Server\Exceptions\BadRequestException;
@@ -28,6 +28,7 @@ use Symfony\Component\HttpFoundation\Response;
     uriTemplate: '/content/types/{contentTypeId}/draft/fieldDefinitions',
     extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
     openapi: new Model\Operation(
+        operationId: 'ibexa.rest.add_content_type_draft_field_definition',
         summary: 'Add content type Draft Field definition',
         description: 'Creates a new Field definition for the given content type.',
         tags: [
@@ -35,19 +36,10 @@ use Symfony\Component\HttpFoundation\Response;
         ],
         parameters: [
             new Model\Parameter(
-                name: 'Accept',
+                name: 'X-CSRF-Token',
                 in: 'header',
                 required: true,
-                description: 'If set, the new Field definition is returned in XML or JSON format.',
-                schema: [
-                    'type' => 'string',
-                ],
-            ),
-            new Model\Parameter(
-                name: 'Content-Type',
-                in: 'header',
-                required: true,
-                description: 'The Field Definition Create schema encoded in XML or JSON format.',
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
                 schema: [
                     'type' => 'string',
                 ],
@@ -62,17 +54,18 @@ use Symfony\Component\HttpFoundation\Response;
             ),
         ],
         requestBody: new Model\RequestBody(
+            description: 'The Field Definition Create schema encoded in XML or JSON format.',
             content: new \ArrayObject([
+                'application/vnd.ibexa.api.FieldDefinitionCreate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/FieldDefinitionCreateWrapper',
+                    ],
+                ],
                 'application/vnd.ibexa.api.FieldDefinitionCreate+xml' => [
                     'schema' => [
                         '$ref' => '#/components/schemas/FieldDefinitionCreate',
                     ],
                     'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/POST/FieldDefinitionCreate.xml.example',
-                ],
-                'application/vnd.ibexa.api.FieldDefinitionCreate+json' => [
-                    'schema' => [
-                        '$ref' => '#/components/schemas/FieldDefinitionCreateWrapper',
-                    ],
                 ],
             ]),
         ),
@@ -80,17 +73,17 @@ use Symfony\Component\HttpFoundation\Response;
             Response::HTTP_CREATED => [
                 'description' => 'Field definition created.',
                 'content' => [
-                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
-                        'schema' => [
-                            '$ref' => '#/components/schemas/FieldDefinition',
-                        ],
-                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.xml.example',
-                    ],
                     'application/vnd.ibexa.api.FieldDefinition+json' => [
                         'schema' => [
                             '$ref' => '#/components/schemas/FieldDefinitionWrapper',
                         ],
                         'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/field_definition_id/GET/FieldDefinition.json.example',
+                    ],
+                    'application/vnd.ibexa.api.FieldDefinition+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/FieldDefinition',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/types/content_type_id/draft/field_definitions/POST/FieldDefinition.xml.example',
                     ],
                 ],
             ],
@@ -118,8 +111,8 @@ class ContentTypeDraftFieldDefinitionAddController extends RestController
     /**
      * Creates a new field definition for the given content type draft.
      *
-     * @throws \Ibexa\Rest\Server\Exceptions\ForbiddenException
-     * @throws \Ibexa\Contracts\Rest\Exceptions\NotFoundException
+     * @throws ForbiddenException
+     * @throws NotFoundException
      */
     public function addContentTypeDraftFieldDefinition(
         int $contentTypeId,
@@ -159,6 +152,6 @@ class ContentTypeDraftFieldDefinitionAddController extends RestController
             }
         }
 
-        throw new Exceptions\NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
+        throw new NotFoundException("Field definition not found: '{$request->getPathInfo()}'.");
     }
 }
