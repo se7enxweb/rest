@@ -73,13 +73,13 @@ parameters:
 			path: src/bundle/DependencyInjection/Configuration.php
 
 		-
-			message: '#^Method Ibexa\\Bundle\\Rest\\DependencyInjection\\IbexaRestExtension\:\:prepend\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Bundle\\Rest\\DependencyInjection\\IbexaRestExtension\:\:prependRouterConfiguration\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/bundle/DependencyInjection/IbexaRestExtension.php
 
 		-
-			message: '#^Method Ibexa\\Bundle\\Rest\\DependencyInjection\\IbexaRestExtension\:\:prependRouterConfiguration\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Bundle\\Rest\\DependencyInjection\\IbexaRestExtension\:\:prepend\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/bundle/DependencyInjection/IbexaRestExtension.php
@@ -355,12 +355,6 @@ parameters:
 			path: src/contracts/Output/Generator.php
 
 		-
-			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkEnd\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/contracts/Output/Generator.php
-
-		-
 			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkEndAttribute\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -397,14 +391,8 @@ parameters:
 			path: src/contracts/Output/Generator.php
 
 		-
-			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkStart\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkEnd\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: src/contracts/Output/Generator.php
-
-		-
-			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkStart\(\) has parameter \$validParents with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/contracts/Output/Generator.php
 
@@ -441,6 +429,18 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkStartValueElement\(\) has no return type specified\.$#'
 			identifier: missingType.return
+			count: 1
+			path: src/contracts/Output/Generator.php
+
+		-
+			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkStart\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/contracts/Output/Generator.php
+
+		-
+			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\Generator\:\:checkStart\(\) has parameter \$validParents with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: src/contracts/Output/Generator.php
 
@@ -553,12 +553,6 @@ parameters:
 			path: src/contracts/Output/ValueObjectVisitor.php
 
 		-
-			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\ValueObjectVisitor\:\:visit\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/contracts/Output/ValueObjectVisitor.php
-
-		-
 			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\ValueObjectVisitor\:\:visitDescriptionsList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -597,6 +591,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\ValueObjectVisitor\:\:visitTranslatedList\(\) has parameter \$translatedElements with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: src/contracts/Output/ValueObjectVisitor.php
+
+		-
+			message: '#^Method Ibexa\\Contracts\\Rest\\Output\\ValueObjectVisitor\:\:visit\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: src/contracts/Output/ValueObjectVisitor.php
 
@@ -1327,15 +1327,15 @@ parameters:
 			path: src/lib/Server/Controller/Bookmark.php
 
 		-
-			message: '#^Cannot call method get\(\) on Symfony\\Component\\DependencyInjection\\ContainerInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/lib/Server/Controller/Content.php
-
-		-
 			message: '#^Cannot call method getCurrentRequest\(\) on object\|null\.$#'
 			identifier: method.nonObject
 			count: 1
+			path: src/lib/Server/Controller/Content.php
+
+		-
+			message: '#^Cannot call method get\(\) on Symfony\\Component\\DependencyInjection\\ContainerInterface\|null\.$#'
+			identifier: method.nonObject
+			count: 2
 			path: src/lib/Server/Controller/Content.php
 
 		-
@@ -1351,13 +1351,13 @@ parameters:
 			path: src/lib/Server/Controller/Content.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Content\:\:loadContent\(\) should return Ibexa\\Rest\\Server\\Values\\RestContent but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Content\:\:loadContentInVersion\(\) should return Ibexa\\Rest\\Server\\Values\\Version but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/Content.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Content\:\:loadContentInVersion\(\) should return Ibexa\\Rest\\Server\\Values\\Version but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Content\:\:loadContent\(\) should return Ibexa\\Rest\\Server\\Values\\RestContent but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/Content.php
@@ -1381,9 +1381,21 @@ parameters:
 			path: src/lib/Server/Controller/Content.php
 
 		-
-			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentService\:\:loadContentInfoByRemoteId\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentService\:\:loadContentInfoByRemoteId\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
+			path: src/lib/Server/Controller/Content.php
+
+		-
+			message: '#^Parameter \#2 \$str of function explode expects string, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/lib/Server/Controller/Content.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 3
 			path: src/lib/Server/Controller/Content.php
 
 		-
@@ -1393,7 +1405,7 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentType\(\) has parameter \$contentTypeId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeDraftFieldDefinitionList\(\) has parameter \$contentTypeId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
@@ -1411,14 +1423,14 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeDraftFieldDefinitionList\(\) has parameter \$contentTypeId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeFieldDefinition\(\) has parameter \$fieldDefinitionId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeFieldDefinition\(\) has parameter \$fieldDefinitionId with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeGroupList\(\) should return Ibexa\\Rest\\Server\\Values\\ContentTypeGroupList but returns Ibexa\\Rest\\Server\\Values\\TemporaryRedirect\.$#'
+			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
 
@@ -1429,8 +1441,8 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentTypeGroupList\(\) should return Ibexa\\Rest\\Server\\Values\\ContentTypeGroupList but returns Ibexa\\Rest\\Server\\Values\\TemporaryRedirect\.$#'
-			identifier: return.type
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:loadContentType\(\) has parameter \$contentTypeId with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
 
@@ -1471,7 +1483,7 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Parameter \#1 \$contentTypeGroupIdentifier of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeGroupByIdentifier\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$contentTypeGroupIdentifier of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeGroupByIdentifier\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
@@ -1495,19 +1507,19 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Parameter \#1 \$href of method Ibexa\\Rest\\RequestParser\:\:parseHref\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$href of method Ibexa\\Rest\\RequestParser\:\:parseHref\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Parameter \#1 \$identifier of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeByIdentifier\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$identifier of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeByIdentifier\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeByRemoteId\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:loadContentTypeByRemoteId\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
@@ -1519,7 +1531,7 @@ parameters:
 			path: src/lib/Server/Controller/ContentType.php
 
 		-
-			message: '#^Parameter \#2 \$orderby of method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:sortContentTypeList\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#2 \$orderby of method Ibexa\\Rest\\Server\\Controller\\ContentType\:\:sortContentTypeList\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/ContentType.php
@@ -1537,13 +1549,13 @@ parameters:
 			path: src/lib/Server/Controller/JWT.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Location\:\:loadLocation\(\) should return Ibexa\\Rest\\Server\\Values\\RestLocation but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Location\:\:loadLocationChildren\(\) should return Ibexa\\Rest\\Server\\Values\\LocationList but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/Location.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Location\:\:loadLocationChildren\(\) should return Ibexa\\Rest\\Server\\Values\\LocationList but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Location\:\:loadLocation\(\) should return Ibexa\\Rest\\Server\\Values\\RestLocation but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/Location.php
@@ -1561,13 +1573,13 @@ parameters:
 			path: src/lib/Server/Controller/Location.php
 
 		-
-			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:loadLocationByRemoteId\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:loadLocationByRemoteId\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/lib/Server/Controller/Location.php
 
 		-
-			message: '#^Parameter \#1 \$url of method Ibexa\\Contracts\\Core\\Repository\\URLAliasService\:\:lookup\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$url of method Ibexa\\Contracts\\Core\\Repository\\URLAliasService\:\:lookup\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/Location.php
@@ -1585,19 +1597,25 @@ parameters:
 			path: src/lib/Server/Controller/ObjectState.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:deleteObjectState\(\) has parameter \$objectStateId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/ObjectState.php
-
-		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:deleteObjectStateGroup\(\) has parameter \$objectStateGroupId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ObjectState.php
 
 		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:deleteObjectState\(\) has parameter \$objectStateId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/ObjectState.php
+
+		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:getObjectStatesForContent\(\) has parameter \$contentId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/ObjectState.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:loadObjectStateGroup\(\) has parameter \$objectStateGroupId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ObjectState.php
@@ -1615,12 +1633,6 @@ parameters:
 			path: src/lib/Server/Controller/ObjectState.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:loadObjectStateGroup\(\) has parameter \$objectStateGroupId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/ObjectState.php
-
-		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:loadObjectStates\(\) has parameter \$objectStateGroupId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1633,6 +1645,12 @@ parameters:
 			path: src/lib/Server/Controller/ObjectState.php
 
 		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:updateObjectStateGroup\(\) has parameter \$objectStateGroupId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/ObjectState.php
+
+		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:updateObjectState\(\) has parameter \$objectStateGroupId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1640,12 +1658,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:updateObjectState\(\) has parameter \$objectStateId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/ObjectState.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\ObjectState\:\:updateObjectStateGroup\(\) has parameter \$objectStateGroupId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/ObjectState.php
@@ -1681,13 +1693,13 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:assignRoleToUser\(\) has parameter \$userId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:assignRoleToUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:assignRoleToUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:assignRoleToUser\(\) has parameter \$userId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1705,13 +1717,13 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:deleteRole\(\) has parameter \$roleId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:deleteRoleDraft\(\) has parameter \$roleId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:deleteRoleDraft\(\) has parameter \$roleId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:deleteRole\(\) has parameter \$roleId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1741,7 +1753,13 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRole\(\) has parameter \$roleId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentForUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/Role.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentForUserGroup\(\) has parameter \$roleId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1759,13 +1777,7 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentForUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/Role.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentForUserGroup\(\) has parameter \$roleId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentsForUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1777,19 +1789,7 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRoleAssignmentsForUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/Role.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:unassignRoleFromUser\(\) has parameter \$roleId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/Role.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:unassignRoleFromUser\(\) has parameter \$userId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:loadRole\(\) has parameter \$roleId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1807,13 +1807,25 @@ parameters:
 			path: src/lib/Server/Controller/Role.php
 
 		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:unassignRoleFromUser\(\) has parameter \$roleId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/Role.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:unassignRoleFromUser\(\) has parameter \$userId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/Role.php
+
+		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\Role\:\:updateRole\(\) has parameter \$roleId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/Role.php
 
 		-
-			message: '#^Parameter \#1 \$identifier of method Ibexa\\Contracts\\Core\\Repository\\RoleService\:\:loadRoleByIdentifier\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$identifier of method Ibexa\\Contracts\\Core\\Repository\\RoleService\:\:loadRoleByIdentifier\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/Role.php
@@ -1897,7 +1909,7 @@ parameters:
 			path: src/lib/Server/Controller/Section.php
 
 		-
-			message: '#^Parameter \#1 \$sectionIdentifier of method Ibexa\\Contracts\\Core\\Repository\\SectionService\:\:loadSectionByIdentifier\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$sectionIdentifier of method Ibexa\\Contracts\\Core\\Repository\\SectionService\:\:loadSectionByIdentifier\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/Section.php
@@ -2101,13 +2113,13 @@ parameters:
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:deleteUser\(\) has parameter \$userId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:deleteUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:deleteUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:deleteUser\(\) has parameter \$userId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2122,18 +2134,6 @@ parameters:
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadSubUserGroups\(\) should return Ibexa\\Rest\\Server\\Values\\UserGroupList\|Ibexa\\Rest\\Server\\Values\\UserGroupRefList but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 2
-			path: src/lib/Server/Controller/User.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadUser\(\) has parameter \$userId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Server/Controller/User.php
-
-		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadUser\(\) should return Ibexa\\Rest\\Server\\Values\\RestUser but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
-			identifier: return.type
-			count: 1
 			path: src/lib/Server/Controller/User.php
 
 		-
@@ -2162,6 +2162,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadUserGroupsOfUser\(\) should return Ibexa\\Rest\\Server\\Values\\UserGroupRefList but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
+			identifier: return.type
+			count: 1
+			path: src/lib/Server/Controller/User.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadUser\(\) has parameter \$userId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Controller/User.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:loadUser\(\) should return Ibexa\\Rest\\Server\\Values\\RestUser but returns Ibexa\\Rest\\Server\\Values\\CachedValue\.$#'
 			identifier: return.type
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2209,13 +2221,13 @@ parameters:
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:updateUser\(\) has parameter \$userId with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:updateUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:updateUserGroup\(\) has parameter \$groupPath with no type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Controller\\User\:\:updateUser\(\) has parameter \$userId with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2233,7 +2245,13 @@ parameters:
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Parameter \#1 \$email of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUsersByEmail\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$email of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUsersByEmail\(\) expects string, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/lib/Server/Controller/User.php
+
+		-
+			message: '#^Parameter \#1 \$href of method Ibexa\\Rest\\RequestParser\:\:parseHref\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2241,11 +2259,11 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$href of method Ibexa\\Rest\\RequestParser\:\:parseHref\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 1
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Parameter \#1 \$id of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUserGroup\(\) expects int, string\|null given\.$#'
+			message: '#^Parameter \#1 \$id of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUserGroup\(\) expects int, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2263,7 +2281,7 @@ parameters:
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Parameter \#1 \$login of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUserByLogin\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$login of method Ibexa\\Contracts\\Core\\Repository\\UserService\:\:loadUserByLogin\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/User.php
@@ -2275,13 +2293,13 @@ parameters:
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Parameter \#1 \$path of method Ibexa\\Rest\\Server\\Controller\\User\:\:extractLocationIdFromPath\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$path of method Ibexa\\Rest\\Server\\Controller\\User\:\:extractLocationIdFromPath\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Server/Controller/User.php
 
 		-
-			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentService\:\:loadContentInfoByRemoteId\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$remoteId of method Ibexa\\Contracts\\Core\\Repository\\ContentService\:\:loadContentInfoByRemoteId\(\) expects string, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/lib/Server/Controller/User.php
@@ -2881,14 +2899,14 @@ parameters:
 			path: src/lib/Server/Input/Parser/Limitation/RouteBasedLimitationParser.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Input\\Parser\\Limitation\\RouteBasedLimitationParser\:\:parse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Rest\\Server\\Input\\Parser\\Limitation\\RouteBasedLimitationParser\:\:parseIdFromHref\(\) has parameter \$limitationValue with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Server/Input/Parser/Limitation/RouteBasedLimitationParser.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Input\\Parser\\Limitation\\RouteBasedLimitationParser\:\:parseIdFromHref\(\) has parameter \$limitationValue with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Method Ibexa\\Rest\\Server\\Input\\Parser\\Limitation\\RouteBasedLimitationParser\:\:parse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Server/Input/Parser/Limitation/RouteBasedLimitationParser.php
 
@@ -3229,13 +3247,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/ContentList.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ContentTypeGroup\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ContentTypeGroup\:\:visitContentTypeGroupAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/ContentTypeGroup.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ContentTypeGroup\:\:visitContentTypeGroupAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ContentTypeGroup\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/ContentTypeGroup.php
@@ -3565,25 +3583,25 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/FieldDefinitionList.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ImageVariation\:\:visit\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/lib/Server/Output/ValueObjectVisitor/ImageVariation.php
-
-		-
 			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ImageVariation\:\:visitImageVariationAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/ImageVariation.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Location\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ImageVariation\:\:visit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/lib/Server/Output/ValueObjectVisitor/ImageVariation.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Location\:\:visitLocationAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Location.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Location\:\:visitLocationAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Location\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Location.php
@@ -3607,13 +3625,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/OK.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ObjectStateGroup\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ObjectStateGroup\:\:visitObjectStateGroupAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/ObjectStateGroup.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ObjectStateGroup\:\:visitObjectStateGroupAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\ObjectStateGroup\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/ObjectStateGroup.php
@@ -3661,13 +3679,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/PermanentRedirect.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Policy\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Policy\:\:visitPolicyAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Policy.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Policy\:\:visitPolicyAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Policy\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Policy.php
@@ -3859,12 +3877,6 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/RestUserRoleAssignment.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Role\:\:visit\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/lib/Server/Output/ValueObjectVisitor/Role.php
-
-		-
 			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Role\:\:visitRoleAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -3873,6 +3885,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Role\:\:visitRoleAttributes\(\) has parameter \$data with no type specified\.$#'
 			identifier: missingType.parameter
+			count: 1
+			path: src/lib/Server/Output/ValueObjectVisitor/Role.php
+
+		-
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Role\:\:visit\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Role.php
 
@@ -3913,13 +3931,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/Root.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Section\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Section\:\:visitSectionAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Section.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Section\:\:visitSectionAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Section\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Section.php
@@ -3955,13 +3973,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/Trash.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLAlias\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLAlias\:\:visitURLAliasAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/URLAlias.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLAlias\:\:visitURLAliasAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLAlias\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/URLAlias.php
@@ -3979,13 +3997,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/URLAliasRefList.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLWildcard\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLWildcard\:\:visitURLWildcardAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/URLWildcard.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLWildcard\:\:visitURLWildcardAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\URLWildcard\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/URLWildcard.php
@@ -4057,13 +4075,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/UserRefList.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\UserSession\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\UserSession\:\:visitUserSessionAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/UserSession.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\UserSession\:\:visitUserSessionAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\UserSession\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/UserSession.php
@@ -4075,13 +4093,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/UserSession.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Version\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Version\:\:visitVersionAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Version.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Version\:\:visitVersionAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\Version\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/Version.php
@@ -4093,13 +4111,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionInfo.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionInfo\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionInfo\:\:visitVersionInfoAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionInfo.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionInfo\:\:visitVersionInfoAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionInfo\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionInfo.php
@@ -4117,13 +4135,13 @@ parameters:
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionList.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionTranslationInfo\:\:visit\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionTranslationInfo\:\:visitVersionTranslationInfoAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionTranslationInfo.php
 
 		-
-			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionTranslationInfo\:\:visitVersionTranslationInfoAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Rest\\Server\\Output\\ValueObjectVisitor\\VersionTranslationInfo\:\:visit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Server/Output/ValueObjectVisitor/VersionTranslationInfo.php
@@ -4393,12 +4411,6 @@ parameters:
 			path: tests/bundle/CorsOptions/RestProviderTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\CorsOptions\\RestProviderTest\:\:testGetOptions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/CorsOptions/RestProviderTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\CorsOptions\\RestProviderTest\:\:testGetOptionsException\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -4424,6 +4436,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\CorsOptions\\RestProviderTest\:\:testGetOptionsResourceNotFound\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/CorsOptions/RestProviderTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\CorsOptions\\RestProviderTest\:\:testGetOptions\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/CorsOptions/RestProviderTest.php
@@ -4495,6 +4513,12 @@ parameters:
 			path: tests/bundle/EventListener/CsrfListenerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\CsrfListenerTest\:\:getEventDispatcherMock\(\) should return PHPUnit\\Framework\\MockObject\\MockObject&Symfony\\Component\\EventDispatcher\\EventDispatcherInterface but returns Symfony\\Component\\EventDispatcher\\EventDispatcherInterface\.$#'
+			identifier: return.type
+			count: 1
+			path: tests/bundle/EventListener/CsrfListenerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\CsrfListenerTest\:\:getEvent\(\) has parameter \$class with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -4502,12 +4526,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\CsrfListenerTest\:\:getEvent\(\) should return PHPUnit\\Framework\\MockObject\\MockObject&Symfony\\Component\\HttpKernel\\Event\\RequestEvent but returns Symfony\\Component\\EventDispatcher\\EventDispatcherInterface\.$#'
-			identifier: return.type
-			count: 1
-			path: tests/bundle/EventListener/CsrfListenerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\CsrfListenerTest\:\:getEventDispatcherMock\(\) should return PHPUnit\\Framework\\MockObject\\MockObject&Symfony\\Component\\EventDispatcher\\EventDispatcherInterface but returns Symfony\\Component\\EventDispatcher\\EventDispatcherInterface\.$#'
 			identifier: return.type
 			count: 1
 			path: tests/bundle/EventListener/CsrfListenerTest.php
@@ -4789,6 +4807,18 @@ parameters:
 			path: tests/bundle/EventListener/ResponseListenerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:onKernelViewIsNotRestRequest\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/EventListener/ResponseListenerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:onKernelViewIsNotRestRequest\(\) has parameter \$method with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/EventListener/ResponseListenerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:onKernelView\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -4813,18 +4843,6 @@ parameters:
 			path: tests/bundle/EventListener/ResponseListenerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:onKernelViewIsNotRestRequest\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/EventListener/ResponseListenerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:onKernelViewIsNotRestRequest\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/EventListener/ResponseListenerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:provideExpectedSubscribedEventTypes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -4837,13 +4855,13 @@ parameters:
 			path: tests/bundle/EventListener/ResponseListenerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:testOnKernelExceptionView\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:testOnKernelExceptionViewIsNotRestRequest\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/EventListener/ResponseListenerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:testOnKernelExceptionViewIsNotRestRequest\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\EventListener\\ResponseListenerTest\:\:testOnKernelExceptionView\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/EventListener/ResponseListenerTest.php
@@ -4981,6 +4999,12 @@ parameters:
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteContentVersion\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ContentTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteContent\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -4989,18 +5013,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteContent\(\) has parameter \$restContentHref with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ContentTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteContentVersion\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteTranslation\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
 
@@ -5017,19 +5029,19 @@ parameters:
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContent\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testDeleteTranslation\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContent\(\) has parameter \$restContentHref with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContentVersion\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContentVersion\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContentVersionsProvidesDeleteTranslationFromDraftResourceLink\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
@@ -5047,8 +5059,14 @@ parameters:
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContentVersionsProvidesDeleteTranslationFromDraftResourceLink\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContent\(\) has no return type specified\.$#'
 			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ContentTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testLoadContent\(\) has parameter \$restContentHref with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
 
@@ -5095,12 +5113,6 @@ parameters:
 			path: tests/bundle/Functional/ContentTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testRedirectCurrentVersion\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testRedirectCurrentVersionRelations\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5109,6 +5121,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testRedirectCurrentVersionRelations\(\) has parameter \$restContentHref with no type specified\.$#'
 			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ContentTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTest\:\:testRedirectCurrentVersion\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTest.php
 
@@ -5173,12 +5191,6 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testCreateContentType\(\) has parameter \$contentTypeGroupHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testCreateContentTypeDraft\(\) has parameter \$contentTypeHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -5191,13 +5203,7 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testDeleteContentType\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testDeleteContentType\(\) has parameter \$contentTypeHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testCreateContentType\(\) has parameter \$contentTypeGroupHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
@@ -5227,14 +5233,20 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLinkContentTypeToGroup\(\) has parameter \$contentTypeHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testDeleteContentType\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ContentTypeTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testDeleteContentType\(\) has parameter \$contentTypeHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testListContentTypes\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLinkContentTypeToGroup\(\) has parameter \$contentTypeHref with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
 
@@ -5257,14 +5269,8 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testListContentTypes\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentType\(\) has parameter \$contentTypeHref with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
 
@@ -5287,7 +5293,7 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroupListWithIdentifier\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
@@ -5299,13 +5305,13 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroupListWithIdentifier\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroupNotFound\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroupNotFound\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
@@ -5318,6 +5324,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentTypeNotFound\(\) has parameter \$contentTypeHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ContentTypeTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentType\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ContentTypeTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testLoadContentType\(\) has parameter \$contentTypeHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
@@ -5359,18 +5377,6 @@ parameters:
 			path: tests/bundle/Functional/ContentTypeTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraft\(\) has parameter \$contentTypeDraftHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ContentTypeTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraftFieldDefinition\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5378,6 +5384,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraftFieldDefinition\(\) has parameter \$fieldDefinitionHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ContentTypeTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraft\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ContentTypeTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ContentTypeTest\:\:testUpdateContentTypeDraft\(\) has parameter \$contentTypeDraftHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ContentTypeTest.php
@@ -5413,18 +5431,6 @@ parameters:
 			path: tests/bundle/Functional/LocationTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocation\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/LocationTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocation\(\) has parameter \$locationHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/LocationTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocationChildren\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5432,6 +5438,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocationChildren\(\) has parameter \$locationHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/LocationTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/LocationTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\LocationTest\:\:testLoadLocation\(\) has parameter \$locationHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/LocationTest.php
@@ -5527,18 +5545,6 @@ parameters:
 			path: tests/bundle/Functional/ObjectStateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testDeleteObjectState\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testDeleteObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testDeleteObjectStateGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5551,6 +5557,18 @@ parameters:
 			path: tests/bundle/Functional/ObjectStateTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testDeleteObjectState\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testDeleteObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testGetObjectStatesForContent\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5558,18 +5576,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testGetObjectStatesForContent\(\) has parameter \$contentHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testLoadObjectState\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testLoadObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ObjectStateTest.php
@@ -5593,6 +5599,18 @@ parameters:
 			path: tests/bundle/Functional/ObjectStateTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testLoadObjectState\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testLoadObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testLoadObjectStates\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5611,18 +5629,6 @@ parameters:
 			path: tests/bundle/Functional/ObjectStateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectState\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/ObjectStateTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectStateGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5630,6 +5636,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectStateGroup\(\) has parameter \$objectStateGroupHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectState\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/ObjectStateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\ObjectStateTest\:\:testUpdateObjectState\(\) has parameter \$objectStateHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/ObjectStateTest.php
@@ -5647,19 +5665,13 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAddPolicy\(\) has parameter \$roleHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAddPolicyByRoleDraft\(\) has parameter \$roleDraftHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAssignRoleToUser\(\) has parameter \$roleHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAddPolicy\(\) has parameter \$roleHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5673,6 +5685,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAssignRoleToUserWithLimitation\(\) has parameter \$limitation with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testAssignRoleToUser\(\) has parameter \$roleHref with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
@@ -5707,18 +5725,6 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRole\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRole\(\) has parameter \$roleHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRoleDraft\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5726,6 +5732,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRoleDraft\(\) has parameter \$roleDraftHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testDeleteRole\(\) has parameter \$roleHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5767,13 +5785,13 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRole\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentForUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRole\(\) has parameter \$roleHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentForUserGroup\(\) has parameter \$roleAssignmentHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5791,25 +5809,13 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentForUserGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentsForUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentForUserGroup\(\) has parameter \$roleAssignmentHref with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentsForUser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleAssignmentsForUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5822,6 +5828,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRoleDraft\(\) has parameter \$roleDraftHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testLoadRole\(\) has parameter \$roleHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5851,18 +5869,6 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUnassignRoleFromUser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUnassignRoleFromUser\(\) has parameter \$roleAssignmentHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RoleTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUnassignRoleFromUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -5875,13 +5881,13 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdatePolicy\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUnassignRoleFromUser\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdatePolicy\(\) has parameter \$policyHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUnassignRoleFromUser\(\) has parameter \$roleAssignmentHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5899,13 +5905,13 @@ parameters:
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdateRole\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdatePolicy\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdateRole\(\) has parameter \$roleHref with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdatePolicy\(\) has parameter \$policyHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5918,6 +5924,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdateRoleDraft\(\) has parameter \$roleDraftHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdateRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RoleTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RoleTest\:\:testUpdateRole\(\) has parameter \$roleHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RoleTest.php
@@ -5977,18 +5995,6 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentByRemoteIdTag\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentByRemoteIdTag\(\) has parameter \$result with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentByRemoteIdTagAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6001,13 +6007,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentByRemoteIdTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentByRemoteIdTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6025,13 +6031,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeByIdentifierTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeByIdentifierTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6049,13 +6055,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupByIdentifierTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeByIdentifierTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupByIdentifierTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeByIdentifierTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6073,13 +6079,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupsTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupByIdentifierTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupsTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupByIdentifierTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6097,13 +6103,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypesTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupsTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypesTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypeGroupsTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6121,13 +6127,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsCreateSessionTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypesTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsCreateSessionTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsContentTypesTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6145,13 +6151,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsGlobalUrlAliasesTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsCreateSessionTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsGlobalUrlAliasesTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsCreateSessionTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6169,13 +6175,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByPathTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsGlobalUrlAliasesTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByPathTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsGlobalUrlAliasesTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6193,13 +6199,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByRemoteIdTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByPathTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByRemoteIdTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByPathTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6217,13 +6223,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStateGroupsTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByRemoteIdTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStateGroupsTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsLocationByRemoteIdTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6241,13 +6247,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStatesTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStateGroupsTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStatesTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStateGroupsTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6265,13 +6271,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRefreshSessionTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStatesTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRefreshSessionTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsObjectStatesTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6289,13 +6295,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRolesTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRefreshSessionTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRolesTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRefreshSessionTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6308,6 +6314,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRolesTagAttributes\(\) has parameter \$result with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRolesTag\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRolesTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6331,18 +6349,6 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootLocationTag\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootLocationTag\(\) has parameter \$result with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootLocationTagAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6355,13 +6361,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootMediaFolderTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootLocationTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootMediaFolderTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootLocationTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6379,13 +6385,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootUserGroupTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootMediaFolderTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootUserGroupTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootMediaFolderTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6398,6 +6404,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootUserGroupTagAttributes\(\) has parameter \$result with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootUserGroupTag\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsRootUserGroupTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6427,18 +6445,6 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsTrashTag\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsTrashTag\(\) has parameter \$result with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/RootTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsTrashTagAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6451,13 +6457,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUrlWildcardsTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsTrashTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUrlWildcardsTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsTrashTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6475,13 +6481,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByEmailTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUrlWildcardsTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByEmailTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUrlWildcardsTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6499,13 +6505,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByLoginTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByEmailTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByLoginTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByEmailTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6523,13 +6529,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRemoteIdentifierTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByLoginTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRemoteIdentifierTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByLoginTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6547,13 +6553,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRoleIdentifierTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRemoteIdentifierTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRoleIdentifierTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRemoteIdentifierTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6571,13 +6577,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRoleIdentifierTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersByRoleIdentifierTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6595,13 +6601,13 @@ parameters:
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsViewsTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsViewsTag\(\) has parameter \$result with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsUsersTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6614,6 +6620,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsViewsTagAttributes\(\) has parameter \$result with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsViewsTag\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/RootTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\RootTest\:\:testResultContainsViewsTag\(\) has parameter \$result with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/RootTest.php
@@ -6727,18 +6745,6 @@ parameters:
 			path: tests/bundle/Functional/SectionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSection\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/SectionTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSection\(\) has parameter \$sectionHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/SectionTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSectionByIdentifier\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6746,6 +6752,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSectionByIdentifier\(\) has parameter \$sectionHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/SectionTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSection\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/SectionTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SectionTest\:\:testLoadSection\(\) has parameter \$sectionHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/SectionTest.php
@@ -6781,12 +6799,6 @@ parameters:
 			path: tests/bundle/Functional/SessionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testDeleteSession\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/SessionTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testDeleteSessionExpired\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6805,13 +6817,13 @@ parameters:
 			path: tests/bundle/Functional/SessionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testLoginWithExistingFrontendSession\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testDeleteSession\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/SessionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testRefreshSession\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testLoginWithExistingFrontendSession\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/SessionTest.php
@@ -6824,6 +6836,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testRefreshSessionMissingCsrfToken\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/SessionTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\SessionTest\:\:testRefreshSession\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/SessionTest.php
@@ -7099,6 +7117,12 @@ parameters:
 			path: tests/bundle/Functional/TrashTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\TrashTest\:\:testRestoreTrashItemWithDestination\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/TrashTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\TrashTest\:\:testRestoreTrashItem\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -7107,12 +7131,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\TrashTest\:\:testRestoreTrashItem\(\) has parameter \$trashItemId with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/TrashTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\TrashTest\:\:testRestoreTrashItemWithDestination\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/TrashTest.php
 
@@ -7237,18 +7255,6 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUser\(\) has parameter \$userHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -7256,6 +7262,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUserGroup\(\) has parameter \$groupHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testDeleteUser\(\) has parameter \$userHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/UserTest.php
@@ -7297,18 +7315,6 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUser\(\) has parameter \$userHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserByRemoteId\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -7327,18 +7333,6 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroup\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroup\(\) has parameter \$groupId with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroupByRemoteId\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -7351,8 +7345,14 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroups\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroup\(\) has parameter \$groupId with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/UserTest.php
 
@@ -7369,8 +7369,20 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUsers\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUserGroups\(\) has no return type specified\.$#'
 			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUser\(\) has parameter \$userHref with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/UserTest.php
 
@@ -7383,6 +7395,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUsersFromGroup\(\) has parameter \$groupHref with no type specified\.$#'
 			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testLoadUsers\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/bundle/Functional/UserTest.php
 
@@ -7411,18 +7429,6 @@ parameters:
 			path: tests/bundle/Functional/UserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUser\(\) has parameter \$userHref with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/bundle/Functional/UserTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUserGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -7430,6 +7436,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUserGroup\(\) has parameter \$groupHref with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/Functional/UserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\Rest\\Functional\\UserTest\:\:testUpdateUser\(\) has parameter \$userHref with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/bundle/Functional/UserTest.php
@@ -7579,13 +7597,13 @@ parameters:
 			path: tests/lib/FieldTypeProcessor/AuthorProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\BinaryInputProcessorTest\:\:testPreProcessValueHash\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\BinaryInputProcessorTest\:\:testPreProcessValueHashMissingKey\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessor/BinaryInputProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\BinaryInputProcessorTest\:\:testPreProcessValueHashMissingKey\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\BinaryInputProcessorTest\:\:testPreProcessValueHash\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessor/BinaryInputProcessorTest.php
@@ -7843,13 +7861,13 @@ parameters:
 			path: tests/lib/FieldTypeProcessor/RelationProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\RelationProcessorTest\:\:testPostProcessFieldValueHash\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\RelationProcessorTest\:\:testPostProcessFieldValueHashNullValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessor/RelationProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\RelationProcessorTest\:\:testPostProcessFieldValueHashNullValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessor\\RelationProcessorTest\:\:testPostProcessFieldValueHash\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessor/RelationProcessorTest.php
@@ -7933,13 +7951,13 @@ parameters:
 			path: tests/lib/FieldTypeProcessor/TimeProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessorRegistryTest\:\:testGetProcessor\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessorRegistryTest\:\:testGetProcessorNotFoundException\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessorRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessorRegistryTest\:\:testGetProcessorNotFoundException\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\FieldTypeProcessorRegistryTest\:\:testGetProcessor\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/FieldTypeProcessorRegistryTest.php
@@ -7975,12 +7993,6 @@ parameters:
 			path: tests/lib/Input/DispatcherTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\DispatcherTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Input/DispatcherTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Input\\DispatcherTest\:\:testParseInvalidContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -8011,13 +8023,13 @@ parameters:
 			path: tests/lib/Input/DispatcherTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:getFieldTypeParser\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\DispatcherTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Input/FieldTypeParserTest.php
+			path: tests/lib/Input/DispatcherTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseFieldSettings\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:getFieldTypeParser\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/FieldTypeParserTest.php
@@ -8029,13 +8041,13 @@ parameters:
 			path: tests/lib/Input/FieldTypeParserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseFieldValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseFieldSettings\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/FieldTypeParserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseValidatorConfiguration\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseFieldValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/FieldTypeParserTest.php
@@ -8047,13 +8059,19 @@ parameters:
 			path: tests/lib/Input/FieldTypeParserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseValidatorConfiguration\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/FieldTypeParserTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseValueWithPreProcessing\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Input/FieldTypeParserTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\FieldTypeParserTest\:\:testParseValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/FieldTypeParserTest.php
@@ -8203,12 +8221,6 @@ parameters:
 			path: tests/lib/Input/ParserToolsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Input\\ParsingDispatcherTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Input/ParsingDispatcherTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Input\\ParsingDispatcherTest\:\:testParseCharset\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -8228,6 +8240,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Input\\ParsingDispatcherTest\:\:testParseVersion\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Input/ParsingDispatcherTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Input\\ParsingDispatcherTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Input/ParsingDispatcherTest.php
@@ -8353,13 +8371,13 @@ parameters:
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:getGenerator\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:getGeneratorOutput\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:getGeneratorOutput\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:getGenerator\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
@@ -8431,13 +8449,13 @@ parameters:
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:testGenerateStringValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:testGenerateStringValueWithSpecialChars\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:testGenerateStringValueWithSpecialChars\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\FieldTypeHashGeneratorBaseTest\:\:testGenerateStringValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/FieldTypeHashGeneratorBaseTest.php
@@ -8473,12 +8491,6 @@ parameters:
 			path: tests/lib/Output/Generator/JsonTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\JsonTest\:\:testGeneratorElement\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Output/Generator/JsonTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\JsonTest\:\:testGeneratorElementList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -8486,6 +8498,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\JsonTest\:\:testGeneratorElementMediaTypeOverwrite\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Output/Generator/JsonTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\JsonTest\:\:testGeneratorElement\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/JsonTest.php
@@ -8581,12 +8599,6 @@ parameters:
 			path: tests/lib/Output/Generator/XmlTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\XmlTest\:\:testGeneratorElement\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Output/Generator/XmlTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\XmlTest\:\:testGeneratorElementList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -8594,6 +8606,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\XmlTest\:\:testGeneratorElementMediaTypeOverwrite\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Output/Generator/XmlTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\Generator\\XmlTest\:\:testGeneratorElement\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/Generator/XmlTest.php
@@ -8821,14 +8839,14 @@ parameters:
 			path: tests/lib/Output/ValueObjectVisitorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:getVisitor\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:getVisitorMock\(\) should return Ibexa\\Contracts\\Rest\\Output\\Visitor&PHPUnit\\Framework\\MockObject\\MockObject but returns Ibexa\\Contracts\\Rest\\Output\\Visitor\.$#'
+			identifier: return.type
 			count: 1
 			path: tests/lib/Output/ValueObjectVisitorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:getVisitorMock\(\) should return Ibexa\\Contracts\\Rest\\Output\\Visitor&PHPUnit\\Framework\\MockObject\\MockObject but returns Ibexa\\Contracts\\Rest\\Output\\Visitor\.$#'
-			identifier: return.type
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorBaseTest\:\:getVisitor\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/ValueObjectVisitorBaseTest.php
 
@@ -8863,12 +8881,6 @@ parameters:
 			path: tests/lib/Output/ValueObjectVisitorBaseTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorDispatcherTest\:\:testVisitValueObject\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Output/ValueObjectVisitorDispatcherTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorDispatcherTest\:\:testVisitValueObjectInvalidType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -8888,6 +8900,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorDispatcherTest\:\:testVisitValueObjectSecondRuleParentMatch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Output/ValueObjectVisitorDispatcherTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\ValueObjectVisitorDispatcherTest\:\:testVisitValueObject\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/ValueObjectVisitorDispatcherTest.php
@@ -8923,25 +8941,25 @@ parameters:
 			path: tests/lib/Output/VisitorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetHeaders\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Output/VisitorTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetHeadersNoOverwrite\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/VisitorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetStatusCode\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetHeaders\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/VisitorTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetStatusCodeNoOverride\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Output/VisitorTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Output\\VisitorTest\:\:testSetStatusCode\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Output/VisitorTest.php
@@ -9013,12 +9031,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ContentCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Input/Parser/ContentCreateTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentCreateTest\:\:testParseExceptionOnInvalidContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -9079,19 +9091,25 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ContentCreateTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/ContentCreateTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentObjectStatesTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentObjectStatesTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentObjectStatesTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentObjectStatesTest\:\:testParseExceptionOnMissingHref\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentObjectStatesTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentObjectStatesTest\:\:testParseExceptionOnMissingHref\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentObjectStatesTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentObjectStatesTest.php
@@ -9105,12 +9123,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeCreateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Server/Input/Parser/ContentTypeCreateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentTypeCreateTest.php
 
@@ -9163,19 +9175,25 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ContentTypeCreateTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/ContentTypeCreateTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeGroupInputTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentTypeGroupInputTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeGroupInputTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeGroupInputTest\:\:testParseExceptionOnInvalidUser\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentTypeGroupInputTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeGroupInputTest\:\:testParseExceptionOnInvalidUser\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeGroupInputTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentTypeGroupInputTest.php
@@ -9193,12 +9211,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ContentTypeUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeUpdateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Input/Parser/ContentTypeUpdateTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeUpdateTest\:\:testParseExceptionOnInvalidDescriptions\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -9212,6 +9224,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeUpdateTest\:\:testParseExceptionOnInvalidUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/ContentTypeUpdateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ContentTypeUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/ContentTypeUpdateTest.php
@@ -9331,24 +9349,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/Criterion/SiblingTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has parameter \$data with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has parameter \$expected with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParseExceptionOnInvalidCriterionFormat\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -9379,6 +9379,24 @@ parameters:
 			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\Criterion\\UserMetadataTest\:\:testParse\(\) has parameter \$expected with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Server/Input/Parser/Criterion/UserMetadataTest.php
+
+		-
 			message: '#^Class Ibexa\\Rest\\Server\\Input\\Parser\\Criterion\\LocationId does not have a constructor and must be instantiated without any parameters\.$#'
 			identifier: new.noConstructor
 			count: 4
@@ -9387,12 +9405,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\FieldDefinitionCreateTest\:\:getInputArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Server/Input/Parser/FieldDefinitionCreateTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\FieldDefinitionCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/FieldDefinitionCreateTest.php
 
@@ -9416,6 +9428,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\FieldDefinitionCreateTest\:\:testParseExceptionOnMissingIdentifier\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/FieldDefinitionCreateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\FieldDefinitionCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/FieldDefinitionCreateTest.php
@@ -9457,12 +9475,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/LocationCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Input/Parser/LocationCreateTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationCreateTest\:\:testParseExceptionOnMissingHrefAttribute\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -9487,10 +9499,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/LocationCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/LocationUpdateTest.php
+			path: tests/lib/Server/Input/Parser/LocationCreateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationUpdateTest\:\:testParseWithMissingSortField\(\) has no return type specified\.$#'
@@ -9505,10 +9517,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/LocationUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\LocationUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/ObjectStateCreateTest.php
+			path: tests/lib/Server/Input/Parser/LocationUpdateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateCreateTest\:\:testParseExceptionOnInvalidNames\(\) has no return type specified\.$#'
@@ -9541,10 +9553,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ObjectStateCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/ObjectStateGroupCreateTest.php
+			path: tests/lib/Server/Input/Parser/ObjectStateCreateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupCreateTest\:\:testParseExceptionOnInvalidNames\(\) has no return type specified\.$#'
@@ -9571,10 +9583,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ObjectStateGroupCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/ObjectStateGroupUpdateTest.php
+			path: tests/lib/Server/Input/Parser/ObjectStateGroupCreateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupUpdateTest\:\:testParseExceptionOnInvalidNames\(\) has no return type specified\.$#'
@@ -9583,10 +9595,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ObjectStateGroupUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateGroupUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/ObjectStateUpdateTest.php
+			path: tests/lib/Server/Input/Parser/ObjectStateGroupUpdateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateUpdateTest\:\:testParseExceptionOnInvalidNames\(\) has no return type specified\.$#'
@@ -9595,10 +9607,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ObjectStateUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\ObjectStateUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/PolicyCreateTest.php
+			path: tests/lib/Server/Input/Parser/ObjectStateUpdateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyCreateTest\:\:testParseExceptionOnMissingFunction\(\) has no return type specified\.$#'
@@ -9625,10 +9637,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/PolicyCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/PolicyUpdateTest.php
+			path: tests/lib/Server/Input/Parser/PolicyCreateTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyUpdateTest\:\:testParseExceptionOnMissingLimitationIdentifier\(\) has no return type specified\.$#'
@@ -9638,6 +9650,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyUpdateTest\:\:testParseExceptionOnMissingLimitationValues\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/PolicyUpdateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\PolicyUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/PolicyUpdateTest.php
@@ -9697,7 +9715,7 @@ parameters:
 			path: tests/lib/Server/Input/Parser/RelationCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RelationCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RelationCreateTest\:\:testParseExceptionOnMissingDestinationHref\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/RelationCreateTest.php
@@ -9709,7 +9727,7 @@ parameters:
 			path: tests/lib/Server/Input/Parser/RelationCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RelationCreateTest\:\:testParseExceptionOnMissingDestinationHref\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RelationCreateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/RelationCreateTest.php
@@ -9723,12 +9741,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RoleAssignInputTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Server/Input/Parser/RoleAssignInputTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RoleAssignInputTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/RoleAssignInputTest.php
 
@@ -9751,16 +9763,16 @@ parameters:
 			path: tests/lib/Server/Input/Parser/RoleAssignInputTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RoleAssignInputTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/RoleAssignInputTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\RoleInputTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/RoleInputTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SectionInputTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Input/Parser/SectionInputTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SectionInputTest\:\:testParseExceptionOnMissingIdentifier\(\) has no return type specified\.$#'
@@ -9775,10 +9787,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/SectionInputTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SessionInputTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SectionInputTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/SessionInputTest.php
+			path: tests/lib/Server/Input/Parser/SectionInputTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SessionInputTest\:\:testParseExceptionOnMissingIdentifier\(\) has no return type specified\.$#'
@@ -9793,10 +9805,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/SessionInputTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\DataKeyValueObjectClassTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SessionInputTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/SortClause/DataKeyValueObjectClassTest.php
+			path: tests/lib/Server/Input/Parser/SessionInputTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\DataKeyValueObjectClassTest\:\:testParseExceptionOnInvalidDirectionFormat\(\) has no return type specified\.$#'
@@ -9817,10 +9829,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/SortClause/DataKeyValueObjectClassTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\FieldTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\DataKeyValueObjectClassTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/SortClause/FieldTest.php
+			path: tests/lib/Server/Input/Parser/SortClause/DataKeyValueObjectClassTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\FieldTest\:\:testParseExceptionOnInvalidDirectionFormat\(\) has no return type specified\.$#'
@@ -9835,10 +9847,10 @@ parameters:
 			path: tests/lib/Server/Input/Parser/SortClause/FieldTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\URLWildcardCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\SortClause\\FieldTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/URLWildcardCreateTest.php
+			path: tests/lib/Server/Input/Parser/SortClause/FieldTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\URLWildcardCreateTest\:\:testParseExceptionOnMissingDestinationUrl\(\) has no return type specified\.$#'
@@ -9859,14 +9871,14 @@ parameters:
 			path: tests/lib/Server/Input/Parser/URLWildcardCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserCreateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\URLWildcardCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/UserCreateTest.php
+			path: tests/lib/Server/Input/Parser/URLWildcardCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserCreateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/UserCreateTest.php
 
@@ -9931,14 +9943,14 @@ parameters:
 			path: tests/lib/Server/Input/Parser/UserCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupCreateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/UserGroupCreateTest.php
+			path: tests/lib/Server/Input/Parser/UserCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupCreateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupCreateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/UserGroupCreateTest.php
 
@@ -9985,14 +9997,14 @@ parameters:
 			path: tests/lib/Server/Input/Parser/UserGroupCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupCreateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/UserGroupUpdateTest.php
+			path: tests/lib/Server/Input/Parser/UserGroupCreateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupUpdateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/UserGroupUpdateTest.php
 
@@ -10021,14 +10033,14 @@ parameters:
 			path: tests/lib/Server/Input/Parser/UserGroupUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserGroupUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/UserUpdateTest.php
+			path: tests/lib/Server/Input/Parser/UserGroupUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserUpdateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/UserUpdateTest.php
 
@@ -10057,14 +10069,14 @@ parameters:
 			path: tests/lib/Server/Input/Parser/UserUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\VersionUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\UserUpdateTest\:\:testParse\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/lib/Server/Input/Parser/VersionUpdateTest.php
+			path: tests/lib/Server/Input/Parser/UserUpdateTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\VersionUpdateTest\:\:testParse\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\VersionUpdateTest\:\:getParseHrefExpectationsMap\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Input/Parser/VersionUpdateTest.php
 
@@ -10082,6 +10094,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\VersionUpdateTest\:\:testParseExceptionOnMissingFieldValue\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Input/Parser/VersionUpdateTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Input\\Parser\\VersionUpdateTest\:\:testParse\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Input/Parser/VersionUpdateTest.php
@@ -10147,12 +10165,6 @@ parameters:
 			path: tests/lib/Server/Input/Parser/ViewInputTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\CachedValueTest\:\:testVisit\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Output/ValueObjectVisitor/CachedValueTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\CachedValueTest\:\:testVisitCacheTTLCacheDisabled\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -10178,6 +10190,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\CachedValueTest\:\:testVisitViewCacheDisabled\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Output/ValueObjectVisitor/CachedValueTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\CachedValueTest\:\:testVisit\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Output/ValueObjectVisitor/CachedValueTest.php
@@ -11173,13 +11191,13 @@ parameters:
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestFieldDefinitionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestFieldDefinitionTest\:\:provideXpathAssertions\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestFieldDefinitionTest\:\:provideXpathAssertionsPath\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestFieldDefinitionTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestFieldDefinitionTest\:\:provideXpathAssertionsPath\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestFieldDefinitionTest\:\:provideXpathAssertions\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestFieldDefinitionTest.php
@@ -11371,13 +11389,13 @@ parameters:
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestLocationTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestLocationTest\:\:testResultContainsUrlAliasesTag\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestLocationTest\:\:testResultContainsUrlAliasesTagAttributes\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestLocationTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestLocationTest\:\:testResultContainsUrlAliasesTagAttributes\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Output\\ValueObjectVisitor\\RestLocationTest\:\:testResultContainsUrlAliasesTag\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Output/ValueObjectVisitor/RestLocationTest.php
@@ -12493,12 +12511,6 @@ parameters:
 			path: tests/lib/Server/Security/RestSessionBasedAuthenticatorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Security\\RestSessionBasedAuthenticatorTest\:\:testAuthenticate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Server/Security/RestSessionBasedAuthenticatorTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Security\\RestSessionBasedAuthenticatorTest\:\:testAuthenticateAlreadyHaveSessionToken\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -12536,6 +12548,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Security\\RestSessionBasedAuthenticatorTest\:\:testAuthenticateUserConflict\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Server/Security/RestSessionBasedAuthenticatorTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Rest\\Server\\Security\\RestSessionBasedAuthenticatorTest\:\:testAuthenticate\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Server/Security/RestSessionBasedAuthenticatorTest.php
@@ -12643,13 +12661,14 @@ parameters:
 			path: tests/lib/UrlHandler/PatternTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\UrlHandler\\PatternTest\:\:testPatternDoesNotMatch\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\UrlHandler\\PatternTest\:\:testPatternDoesNotMatchTrailing\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/UrlHandler/PatternTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Rest\\UrlHandler\\PatternTest\:\:testPatternDoesNotMatchTrailing\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Rest\\UrlHandler\\PatternTest\:\:testPatternDoesNotMatch\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/UrlHandler/PatternTest.php
+
