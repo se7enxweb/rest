@@ -32,7 +32,7 @@
         "api-platform/core": "~4.3.23 || ^4.4.11",
         "lexik/jwt-authentication-bundle": "^2.8",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
-        "se7enxweb/synergy": "~7.4.28",
+        "se7enxweb/synergy": "~7.4.29",
         "se7enxweb/templated-uri-bundle": "^4.0.1.1",
         "twig/twig": "^3.0",
         "webmozart/assert": "^2.3"
@@ -40,7 +40,6 @@
     "require-dev": {
         "justinrainbow/json-schema": "^5.2",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-        "monolog/monolog": "^3.0",
         "nyholm/psr7": "^1.1",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
