@@ -89,6 +89,8 @@ jobs:
                 run: composer test-integration
 
     functional-tests:
+        # Builds an Ibexa project edition with Ibexa's CI scripts and images; runs only upstream.
+        if: github.repository_owner == 'ibexa'
         name: "REST functional tests"
         uses: ./.github/workflows/integration-tests-callable.yaml
         secrets: inherit
