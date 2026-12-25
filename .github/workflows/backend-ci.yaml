@@ -66,7 +66,26 @@ jobs:
             -   name: Run integration test suite
                 run: composer test-integration
 
+    credentials:
+        name: Check CI credentials
+        runs-on: "ubuntu-26.04"
+        outputs:
+            app-token: ${{ steps.check.outputs.app-token }}
+        steps:
+            -   id: check
+                env:
+                    AUTOMATION_CLIENT_ID: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                run: |
+                    if [ -n "$AUTOMATION_CLIENT_ID" ]; then
+                        echo "app-token=true" >> "$GITHUB_OUTPUT"
+                    else
+                        echo "app-token=false" >> "$GITHUB_OUTPUT"
+                        echo "::notice::No GitHub App credentials in this repository, the REST functional tests are skipped."
+                    fi
+
     functional-tests:
         name: "REST functional tests"
+        needs: credentials
+        if: needs.credentials.outputs.app-token == 'true'
         uses: ./.github/workflows/integration-tests-callable.yaml
         secrets: inherit
