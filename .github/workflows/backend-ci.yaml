@@ -67,5 +67,7 @@ jobs:
 
     functional-tests:
         name: "REST functional tests"
+        # Needs the upstream GitHub App secrets and private Composer repository; forks skip it.
+        if: github.repository_owner == 'ibexa'
         uses: ./.github/workflows/integration-tests-callable.yaml
         secrets: inherit
