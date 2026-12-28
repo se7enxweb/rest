@@ -25,6 +25,16 @@ class CsrfListener implements EventSubscriberInterface
     public const CSRF_TOKEN_HEADER = 'X-CSRF-Token';
 
     /**
+     * Names the token of the session is known by, next to the configured one.
+     *
+     * The page that sends the token and the setting "ibexa.rest.csrf_token_intention" belong to different packages:
+     * the admin interface of the 4.6 line uses "rest", its earlier releases, templates made from them and many
+     * project configurations use "authenticate". Both tokens belong to the session of the user and are only ever
+     * shown to that user, so either of them proves that the request comes from a page of this site.
+     */
+    private const KNOWN_TOKEN_INTENTIONS = ['rest', 'authenticate'];
+
+    /**
      * @var CsrfTokenManagerInterface|null
      */
     private $csrfTokenManager;
@@ -40,7 +50,7 @@ class CsrfListener implements EventSubscriberInterface
     private $csrfEnabled;
 
     /**
-     * @var bool
+     * @var string
      */
     private $csrfTokenIntention;
 
@@ -176,12 +186,14 @@ class CsrfListener implements EventSubscriberInterface
             return false;
         }
 
-        return $this->csrfTokenManager->isTokenValid(
-            new CsrfToken(
-                $this->csrfTokenIntention,
-                $request->headers->get(self::CSRF_TOKEN_HEADER)
-            )
-        );
+        $token = $request->headers->get(self::CSRF_TOKEN_HEADER);
+        foreach (array_unique([$this->csrfTokenIntention, ...self::KNOWN_TOKEN_INTENTIONS]) as $intention) {
+            if ($this->csrfTokenManager->isTokenValid(new CsrfToken($intention, $token))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
 
