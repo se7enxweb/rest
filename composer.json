@@ -2,7 +2,7 @@
     "name": "se7enxweb/rest",
     "description": "Ibexa REST bundle",
     "type": "ibexa-bundle",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "replace": {
         "ezsystems/ezplatform-rest": "*",
         "ibexa/rest": "^6.0"
