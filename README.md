@@ -5,6 +5,8 @@ Source. See [the official documentation](https://doc.ibexa.co/)
 or [REST API Reference](https://ezsystems.github.io/ezplatform-rest-reference/) to learn more.
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 ## LICENSE
