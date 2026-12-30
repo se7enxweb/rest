@@ -4,7 +4,7 @@ name: Backend CI
 # blocking (no audit ignore list), then runs the code style check, PHPStan,
 # the unit and the integration suites on every supported PHP version, once
 # with the newest dependencies and once with the oldest api-platform/core
-# release that Composer installs without a security advisory. The browser tests install a real Exponential
+# release the bundle allows. The browser tests install a real Exponential
 # Platform DXP project with this checkout in place of ibexa/rest.
 
 on:

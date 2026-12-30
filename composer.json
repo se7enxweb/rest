@@ -29,7 +29,7 @@
         "ext-libxml": "*",
         "ext-simplexml": "*",
         "ext-xmlwriter": "*",
-        "api-platform/core": "~4.3.23 || ^4.4.11",
+        "api-platform/core": "^4.4.13",
         "lexik/jwt-authentication-bundle": "^2.8",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
         "se7enxweb/synergy": "~7.4.29",
