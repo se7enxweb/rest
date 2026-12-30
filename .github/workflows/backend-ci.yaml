@@ -4,7 +4,7 @@ name: Backend CI
 # blocking (no audit ignore list), then runs the code style check, PHPStan,
 # the unit and the integration suites on every supported PHP version, once
 # with the newest dependencies and once with the oldest api-platform/core
-# release the bundle allows. The browser tests install a real Exponential
+# release that Composer installs without a security advisory. The browser tests install a real Exponential
 # Platform DXP project with this checkout in place of ibexa/rest.
 
 on:
@@ -63,7 +63,7 @@ jobs:
                     - 'newest'
                 include:
                     -   php: '8.3'
-                        api-platform: '4.3.23'
+                        api-platform: '4.4.13'
 
         steps:
             -   uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -114,4 +114,6 @@ jobs:
         with:
             php-version: ${{ matrix.php }}
             composer-audit-ignore: false
+            # The CKEditor build tools of a new project need Node 24.11 or later.
+            node-version: '24'
         secrets: inherit
