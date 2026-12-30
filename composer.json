@@ -2,7 +2,7 @@
     "name": "se7enxweb/rest",
     "description": "Exponential Platform REST bundle (fork of ibexa/rest on api-platform/core releases without known security advisories)",
     "type": "ibexa-bundle",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "replace": {
         "ezsystems/ezplatform-rest": "*",
         "ibexa/rest": "*"
